@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import type { Metadata } from "next";
 import Hero from "@/components/Hero";
 import ToursSlider from "@/components/ToursSlider";
 import MomentsGallery from "@/components/MomentsGallery";
@@ -8,6 +9,30 @@ import TrendingAttractions from "@/components/TrendingAttractions";
 import PrimeMomentsGallery from "@/components/PrimeMomentsGallery";
 import CityTours from "@/components/CityTours";
 import HomeFaq from "@/components/HomeFaq";
+
+export const metadata: Metadata = {
+  title: "Desert Safari Dubai & UAE Tours | Prime Desert Safari",
+  description:
+    "Book the best desert safari Dubai, Abu Dhabi, and Ras Al Khaimah tours with Prime Desert Safari. Compare morning and evening desert safari, dune buggy rides, quad bike adventures, and private desert safari camps with clear inclusions, pricing, and hotel pickup. Free cancellation, best price guarantee, and instant confirmation.",
+  alternates: { canonical: "https://primedesertsafari.com/" },
+  openGraph: {
+    title: "Desert Safari Dubai & UAE Tours | Prime Desert Safari",
+    description:
+      "Book the best desert safari Dubai, Abu Dhabi, and Ras Al Khaimah tours with Prime Desert Safari. Clear inclusions, pricing, hotel pickup, free cancellation, and instant confirmation.",
+    type: "website",
+    url: "https://primedesertsafari.com/",
+    siteName: "Prime Desert Safari",
+    images: [{ url: "https://primedesertsafari.com/Prime-Desert-Logo.png", alt: "Prime Desert Safari", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Desert Safari Dubai & UAE Tours | Prime Desert Safari",
+    description:
+      "Book the best desert safari Dubai, Abu Dhabi, and Ras Al Khaimah tours with Prime Desert Safari. Clear inclusions, pricing, hotel pickup, free cancellation, and instant confirmation.",
+    images: ["https://primedesertsafari.com/Prime-Desert-Logo.png"],
+  },
+  robots: { index: true, follow: true },
+};
 
 const html = fs.readFileSync(path.join(process.cwd(), "public", "primedesertsafari.html"), "utf8");
 const styleMatch = html.match(/<style>([\s\S]*?)<\/style>/);
