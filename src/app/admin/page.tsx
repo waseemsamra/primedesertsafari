@@ -249,6 +249,7 @@ export default function AdminDashboard() {
           <ul className="nav-links">
             <li><a className={activeTab === 'tours' ? 'active' : ''} onClick={() => handleNavClick('tours', 'Manage Tours')}><i className="fas fa-map-marked-alt"></i> Tours</a></li>
             <li><a className={activeTab === 'categories' ? 'active' : ''} onClick={() => handleNavClick('categories', 'Manage Categories')}><i className="fas fa-tags"></i> Categories</a></li>
+            <li><a className={activeTab === 'bookings' ? 'active' : ''} onClick={() => { window.location.href = '/admin/bookings'; }}><i className="fas fa-calendar-check"></i> Bookings</a></li>
             <li><a className={activeTab === 'users' ? 'active' : ''} onClick={() => handleNavClick('users', 'Manage Users')}><i className="fas fa-users"></i> Users</a></li>
             <li>
               <button type="button" className={`nav-group-toggle ${cmsOpen ? 'active' : ''}`} onClick={() => setCmsOpen((v) => !v)}>
