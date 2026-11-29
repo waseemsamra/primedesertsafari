@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { supabase } from '@/lib/supabase';
 
 export default function Sidebar() {
   const pathname = usePathname();
@@ -72,7 +73,7 @@ export default function Sidebar() {
         ))}
       </ul>
       <div className="sidebar-footer">
-        <a onClick={() => alert('Logged out successfully!')}>
+        <a onClick={async (e) => { e.preventDefault(); try { await supabase.auth.signOut(); } catch {} window.location.href = '/admin/login'; }}>
           <i className="fas fa-sign-out-alt"></i> Logout
         </a>
       </div>
