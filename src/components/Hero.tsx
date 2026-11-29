@@ -44,7 +44,7 @@ export default function Hero() {
   const s = slides[i % slides.length];
   if (!s) return null;
   return (
-    <div className="container">
+    <div className="container" style={{ marginBottom: 40 }}>
       <section className="hero" style={{ position: "relative", minHeight: 400 }}>
         <SignedImage src={s.img} alt={s.title || "Hero slide"} width={960} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
         <div className="hero-content">

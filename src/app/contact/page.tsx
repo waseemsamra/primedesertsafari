@@ -23,7 +23,7 @@ const WHATSAPP = "https://wa.me/971501332442";
 
 export default function ContactPage() {
   return (
-    <main className="container" style={{ padding: "32px 0 56px", maxWidth: 900 }}>
+    <main className="container" style={{ padding: "32px 0 56px" }}>
       <h1 style={{ marginBottom: 12 }}>Contact Prime Desert Safari</h1>
       <p style={{ color: "#475569", marginBottom: 24 }}>For tour inquiries, availability, booking changes, or policy questions, contact us using the details below.</p>
 

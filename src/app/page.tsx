@@ -55,7 +55,7 @@ export default function Home() {
       />
       <style dangerouslySetInnerHTML={{ __html: inlineStyle }} />
       <Hero />
-      <section className="container" style={{ marginTop: 18 }}>
+      <section className="container" style={{ marginTop: 60 }}>
         <h1 style={{ fontSize: '1.5rem', fontWeight: 700, margin: '0 0 8px', color: '#1e293b' }}>Desert Safari Dubai & UAE Tours | Prime Desert Safari</h1>
         <p style={{ margin: 0, color: '#475569', lineHeight: 1.6, fontSize: '15px' }}>
           Book the best desert safari Dubai, desert safari Abu Dhabi, and desert safari Ras Al Khaimah tours with Prime Desert Safari. Compare morning and evening desert safari, dune buggy rides, quad bike adventures, and private desert safari camps with clear inclusions, pricing, and hotel pickup. Free cancellation, best price guarantee, and instant confirmation.

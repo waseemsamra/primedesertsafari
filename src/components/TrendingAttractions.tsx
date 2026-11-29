@@ -15,7 +15,7 @@ export default function TrendingAttractions() {
       setLoading(true);
       const { data, error } = await supabase
         .from("tours")
-        .select("id,title,slug,category,location,price,duration,rating,status,badge,image_url,gallery,is_trending")
+        .select("id,title,slug,category,location,price,duration,rating,status,badge,image_url,gallery,is_trending,short_description")
         .eq("status", "Active")
         .eq("is_trending", true)
         .order("id", { ascending: false })
@@ -54,7 +54,7 @@ export default function TrendingAttractions() {
       </div>
       <div ref={ref} className="tours-slider-track" style={{ display: "flex", gap: 16, overflowX: "auto", padding: "12px 0", scrollBehavior: "smooth", scrollbarWidth: "none", msOverflowStyle: "none" }}>
         {tours.map((t) => (
-          <div key={t.id} style={{ flex: "0 0 25%", minWidth: 260 }}>
+          <div key={t.id} style={{ flex: "0 0 33.33%", minWidth: 260 }}>
             <TourCard tour={t} />
           </div>
         ))}

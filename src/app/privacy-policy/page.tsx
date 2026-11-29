@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <main className="container" style={{ padding: "32px 0 56px", maxWidth: 900 }}>
+    <main className="container" style={{ padding: "32px 0 56px" }}>
       <h1 style={{ marginBottom: 12 }}>Privacy Policy</h1>
       <p style={{ color: "#475569", marginBottom: 24 }}>Last updated: {new Date().getUTCFullYear()}</p>
 

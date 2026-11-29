@@ -16,6 +16,7 @@ export type TourCardTour = {
   image_url?: string | null;
   gallery?: unknown;
   is_trending?: boolean | null;
+  short_description?: string | null;
   [key: string]: unknown;
 };
 
@@ -31,10 +32,17 @@ export default function TourCard({ tour }: { tour: TourCardTour }) {
         <div className="tour-card-body">
           <div className="tour-card-category">{tour.category || "Tour"}</div>
           <div className="tour-card-title" title={tour.title || undefined}>{tour.title}</div>
+          {tour.short_description && (
+            <div className="tour-card-desc" style={{ display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
+              {tour.short_description}
+            </div>
+          )}
           <div className="tour-card-meta">{tour.duration || "\u00A0"}</div>
           <div className="tour-card-footer">
-            <div className="tour-card-price">AED {tour.price ?? "—"}</div>
-            <button type="button" className="tour-card-btn" onClick={(e) => { e.stopPropagation(); window.location.href = href; }}>Book now</button>
+            <div className="tour-card-review" style={{ color: "var(--primary-yellow)", fontSize: 13, gap: 4 }}>
+              <i className="fas fa-star" /> <span>{tour.rating ?? "0"}</span> <span style={{ color: "var(--text-light)" }}>({Number(tour.reviews || 0).toLocaleString()})</span>
+            </div>
+            <div className="tour-card-price" style={{ marginLeft: "auto" }}>AED {tour.price ?? "—"}</div>
           </div>
         </div>
       </div>

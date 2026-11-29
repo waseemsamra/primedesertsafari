@@ -33,7 +33,7 @@
 .tour-detail-page .highlight-left { display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 14px; color: var(--blue); }
 .tour-detail-page .highlight-left i { color: var(--blue); }
 .tour-detail-page .highlight-right { font-size: 12px; color: var(--text-light); }
-.tour-detail-page .highlight-right strong { color: var(--text-dark); font-size: 22px; display: block; text-align: right; }
+.tour-detail-page .highlight-right strong { color: var(--primary-yellow); font-size: 22px; display: block; text-align: right; }
 .tour-detail-page .content-grid { display: grid; grid-template-columns: 1fr 380px; gap: 40px; padding-bottom: 40px; }
 .tour-detail-page .features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 30px; }
 .tour-detail-page .feature-item { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-dark); }
@@ -133,7 +133,7 @@
 
   /* Mobile bottom Book Now bar - sticky */
   .tour-detail-page .mobile-book-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--border-color); padding: 10px 16px; z-index: 1000; box-shadow: 0 -4px 12px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .tour-detail-page .mobile-book-price { font-size: 17px; font-weight: 800; color: var(--text-dark); white-space: nowrap; }
+  .tour-detail-page .mobile-book-price { font-size: 17px; font-weight: 800; color: var(--primary-yellow); white-space: nowrap; }
   .tour-detail-page .mobile-book-btn { padding: 10px 22px; background: var(--primary-yellow); color: #fff; border: none; border-radius: 10px; font-size: 15px; font-weight: 700; text-align: center; cursor: pointer; display: block; text-decoration: none; flex-shrink: 0; min-width: 110px; }
   .tour-detail-page .mobile-book-btn:active { background: var(--primary-hover); }
 }

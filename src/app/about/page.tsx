@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <main className="container" style={{ padding: "32px 0 56px", maxWidth: 900 }}>
+    <main className="container" style={{ padding: "32px 0 56px" }}>
       <h1 style={{ marginBottom: 12 }}>About Us</h1>
       <p style={{ color: "#475569", marginBottom: 24 }}>
         Dubai has no shortage of things to do. It has a shortage of operators who tell you the price up front.

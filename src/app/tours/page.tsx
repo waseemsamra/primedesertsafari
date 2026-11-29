@@ -59,16 +59,16 @@ function ToursInner() {
 
   return (
     <main>
-      <section className="container" style={{ position: "relative", height: 320, overflow: "hidden", borderRadius: 20, marginTop: 20, background: "#fff" }}>
-        <img src="https://images.unsplash.com/photo-1547234935-80c7145ec969?q=80&w=1600&auto=format&fit=crop" alt="All Tours" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-        <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", gap: 6, color: "#fff", background: "rgba(0,0,0,0.4)", padding: 20, textAlign: "center" }}>
+      <section className="container" style={{ position: "relative", height: 320, overflow: "hidden", borderRadius: 20, marginTop: 20, background: "#fff", marginBottom: 40 }}>
+        <img src="https://ik.imagekit.io/traveldxb/hero_images/c893b1b8-2d29-4d87-88b2-65dc5e9e3457-aquaventure.png?updatedAt=1786793781174" alt="All Tours" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", gap: 6, color: "#fff", padding: 20, textAlign: "center" }}>
           <h1 style={{ fontSize: 36, fontWeight: 700, margin: 0 }}>All Tours</h1>
           <p style={{ margin: 0, opacity: 0.95 }}>Find the perfect desert safari and experience across the UAE.</p>
         </div>
       </section>
 
       <section className="container" style={{ padding: "24px 20px 0" }}>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 12, background: "#fff", border: "1px solid #e5e7eb", borderRadius: 14, padding: 14, boxShadow: "0 4px 14px rgba(0,0,0,0.04)" }}>
+          <div className="tours-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 20, background: "#fff", border: "1px solid #e5e7eb", borderRadius: 14, padding: 14, boxShadow: "0 4px 14px rgba(0,0,0,0.04)" }}>
           <div>
             <label style={{ display: "block", fontSize: 12, fontWeight: 600, color: "#475569", marginBottom: 6 }}>Category</label>
             <select value={category} onChange={(e) => setCategory(e.target.value)} style={{ width: "100%", padding: "10px 12px", border: "1px solid #d1d5db", borderRadius: 10, background: "#fff" }}>
@@ -108,7 +108,7 @@ function ToursInner() {
         ) : filtered.length === 0 ? (
           <div style={{ color: "#64748b", background: "#fff", border: "1px solid #e5e7eb", borderRadius: 12, padding: 20 }}>No tours match the selected filters.</div>
         ) : (
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: 20 }}>
+          <div className="tours-cards-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 20 }}>
             {filtered.map((t) => <TourCard key={t.id} tour={t} />)}
           </div>
         )}

@@ -29,19 +29,16 @@ export default function ToursSlider({
     let cancelled = false;
     (async () => {
       setLoading(true);
-      let q = supabase.from("tours").select("*").limit(limit * 4);
+      let q = supabase
+        .from("tours")
+        .select("*")
+        .eq("status", "Active")
+        .order("id", { ascending: false });
       if (location) q = q.eq("location", location);
-      const { data } = await q;
+      if (category) q = q.ilike("category", `%${category}%`);
+      const { data } = await q.limit(limit);
       if (cancelled) return;
-      let rows = (data ?? []) as Tour[];
-      const loc = (location || "").toLowerCase();
-      const cat = (category || "").toLowerCase();
-      rows = rows.filter((t) => {
-        const locOk = !loc || String(t.location || "").toLowerCase() === loc;
-        const catOk = !cat || String(t.category || "").toLowerCase().includes(cat);
-        return locOk && catOk;
-      });
-      setTours(rows.slice(0, limit));
+      setTours((data ?? []) as Tour[]);
       setLoading(false);
     })();
     return () => { cancelled = true; };
@@ -66,7 +63,7 @@ export default function ToursSlider({
           <div style={{ color: "#64748b", padding: "12px 0" }}>No tours found{location ? ` for ${location}` : ""}.</div>
         ) : (
           tours.map((t) => (
-            <div key={t.id} style={{ flex: "0 0 25%", minWidth: 260 }}>
+            <div key={t.id} style={{ flex: "0 0 33.33%", minWidth: 260 }}>
               <TourCard tour={t} />
             </div>
           ))

@@ -77,6 +77,7 @@ export default async function CategoryPage({
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
+          marginBottom: 40,
         }}
       >
         <SignedImageServer
@@ -94,7 +95,7 @@ export default async function CategoryPage({
             No tours found for this category{locationFilter ? ` in ${locationFilter}` : ""}.
           </div>
         ) : (
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: 20 }}>
+          <div className="category-cards-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 20 }}>
             {filtered.map((t) => (
               <TourCard key={t.id} tour={t} />
             ))}

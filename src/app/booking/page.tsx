@@ -108,7 +108,7 @@ function BookingInner() {
 
   if (done) {
     return (
-      <div className="container" style={{ maxWidth: 680, padding: '70px 20px' }}>
+      <div className="container" style={{ padding: '70px 20px' }}>
         <div style={{ background: '#fff', border: '1px solid var(--border-color)', borderRadius: 20, padding: '48px 36px', textAlign: 'center', boxShadow: '0 20px 45px rgba(0,0,0,0.07)' }}>
           <div style={{ width: 76, height: 76, borderRadius: '50%', background: '#d1fae5', color: '#059669', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 22px', fontSize: 32 }}>
             <i className="fas fa-check" />
@@ -132,7 +132,7 @@ function BookingInner() {
   }
 
   return (
-    <div className="container" style={{ maxWidth: 1120, padding: '36px 20px 90px' }}>
+    <div className="container" style={{ padding: '36px 20px 90px' }}>
       <style>{`@media (max-width: 880px){ .bk-grid{ grid-template-columns: 1fr !important; } .bk-summary{ position: static !important; } }`}</style>
       <nav style={{ fontSize: 13, color: 'var(--text-light)', marginBottom: 18 }}>
         <Link href="/">Home</Link> &nbsp;&rsaquo;&nbsp; {tourId ? <Link href={`/tour/${tourId}`}>{(title || '').slice(0, 42)}</Link> : 'Booking'} &nbsp;&rsaquo;&nbsp; Booking

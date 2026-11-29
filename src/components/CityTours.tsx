@@ -18,14 +18,12 @@ export default function CityTours() {
         const { data } = await supabase
           .from("tours")
           .select("*")
+          .eq("status", "Active")
+          .ilike("category", "%city%")
           .order("id", { ascending: false })
           .limit(200);
         if (cancelled) return;
-        const rows = (data ?? []) as any[];
-        const city = rows.filter((t) =>
-          String(t.category || "").toLowerCase().includes("city")
-        ).slice(0, 10);
-        setTours(city);
+        setTours((data ?? []) as any[]);
       } catch {
         setTours([]);
       } finally {
@@ -62,7 +60,7 @@ export default function CityTours() {
       </div>
       <div ref={ref} style={{ display: "flex", gap: 16, overflowX: "auto", padding: "12px 0", scrollBehavior: "smooth", scrollbarWidth: "none", msOverflowStyle: "none" }}>
         {tours.map((t) => (
-          <div key={t.id} style={{ flex: "0 0 25%", minWidth: 260 }}>
+          <div key={t.id} style={{ flex: "0 0 33.33%", minWidth: 260 }}>
             <TourCard tour={t} />
           </div>
         ))}
