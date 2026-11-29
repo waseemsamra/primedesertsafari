@@ -68,6 +68,17 @@ function BookingInner() {
 
   const title = tour?.title || titleParam || 'Tour';
   const finalPrice = priceParam ? Number(priceParam) : tour?.price ?? null;
+
+  useEffect(() => {
+    if (done && process.env.NEXT_PUBLIC_GOOGLE_ADS_ID && typeof window !== "undefined") {
+      (window as any).gtag("event", "conversion", {
+        send_to: process.env.NEXT_PUBLIC_GOOGLE_ADS_ID,
+        value: finalPrice || 0,
+        currency: "AED",
+        transaction_id: done.reference,
+      });
+    }
+  }, [done, finalPrice]);
   const pkg = form.package_option || (tour?.package_options?.[0] ?? '');
   const veh = form.vehicle_option || (tour?.vehicle_options?.[0] ?? '');
   const travelersLabel = `${adults} Adult${adults > 1 ? 's' : ''}${children > 0 ? `, ${children} Child${children > 1 ? 'ren' : ''}` : ''}`;
