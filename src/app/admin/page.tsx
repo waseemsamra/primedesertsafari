@@ -397,6 +397,7 @@ export default function AdminDashboard() {
                 <div className="form-group"><label>Phone Number</label><input type="text" defaultValue="+971 800 272 2426" /></div>
                 <div className="form-group"><label>Currency</label><select defaultValue="AED - UAE Dirham"><option>AED - UAE Dirham</option><option>USD - US Dollar</option></select></div>
               </div>
+              <div className="form-group"><label>Google Ads Conversion ID</label><input type="text" defaultValue={process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || ''} placeholder="AW-123456789" /></div>
               <div className="form-group"><label>Office Address</label><textarea rows={3} defaultValue="Emirates Group Headquarters, Dubai, UAE"></textarea></div>
               <button className="btn btn-primary" onClick={() => alert('Settings saved successfully!')} type="button">Save Changes</button>
             </div>
