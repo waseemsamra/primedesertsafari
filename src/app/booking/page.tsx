@@ -70,9 +70,9 @@ function BookingInner() {
   const finalPrice = priceParam ? Number(priceParam) : tour?.price ?? null;
 
   useEffect(() => {
-    if (done && process.env.NEXT_PUBLIC_GOOGLE_ADS_ID && typeof window !== "undefined") {
+    if (done && typeof window !== "undefined") {
       (window as any).gtag("event", "conversion", {
-        send_to: process.env.NEXT_PUBLIC_GOOGLE_ADS_ID,
+        send_to: "AW-926554409",
         value: finalPrice || 0,
         currency: "AED",
         transaction_id: done.reference,
