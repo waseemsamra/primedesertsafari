@@ -77,6 +77,13 @@ function BookingInner() {
         currency: "AED",
         transaction_id: done.reference,
       });
+      (window as any).gtag("event", "purchase", {
+        send_to: "G-7VQPHWLYXS",
+        value: finalPrice || 0,
+        currency: "AED",
+        transaction_id: done.reference,
+        items: [{ item_id: done.reference, item_name: "Desert Safari Booking", price: finalPrice || 0, quantity: 1 }],
+      });
     }
   }, [done, finalPrice]);
   const pkg = form.package_option || (tour?.package_options?.[0] ?? '');
