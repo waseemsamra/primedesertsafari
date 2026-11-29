@@ -345,7 +345,7 @@ body {
         }
         .circle-cat {
             text-align: center;
-            width: 16%;
+            width: 25%;
         }
         .circle-cat img {
             width: 100%;
@@ -431,7 +431,7 @@ body {
         /* Image Gallery */
         .image-gallery {
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
+            grid-template-columns: repeat(4, 1fr);
             gap: 15px;
             margin-top: 30px;
         }
