@@ -9,7 +9,7 @@ const WHATSAPP = "https://wa.me/971501332442";
 export default function Footer() {
   const pathname = usePathname();
   if (pathname?.startsWith("/admin")) return null;
-  const year = new Date().getFullYear();
+  const year = 2026;
   return (
     <footer>
       <div className="container">
