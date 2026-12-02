@@ -3,7 +3,7 @@ import TourCard from "@/components/TourCard";
 import SignedImageServer from "@/components/SignedImageServer";
 import { getAllTours } from "@/lib/tours-server";
 
-const baseUrl = "https://primedesertsafari.com";
+const baseUrl = "https://www.primedesertsafari.com";
 
 const heroImages: Record<string, string> = {
   "desert-adventures": "https://ik.imagekit.io/piwakgkp8/UAE_Desert_Adventures_Await_Om684eaXx.png?updatedAt=1794172190357",

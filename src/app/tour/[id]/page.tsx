@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
   const description = tour.short_description || tour.full_description || `Book ${tour.title} with Prime Desert Safari. Desert safari and tour experiences across the UAE.`;
   const image = tour.image_url || placeholder;
-  const canonicalUrl = `https://primedesertsafari.com/tour/${tour.slug || tour.id}`;
+  const canonicalUrl = `https://www.primedesertsafari.com/tour/${tour.slug || tour.id}`;
 
   return {
     title: `${tour.title} | Prime Desert Safari`,

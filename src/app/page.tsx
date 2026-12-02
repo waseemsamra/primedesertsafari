@@ -14,22 +14,22 @@ export const metadata: Metadata = {
   title: "Desert Safari Dubai & UAE Tours | Prime Desert Safari",
   description:
     "Book the best desert safari Dubai, Abu Dhabi, and Ras Al Khaimah tours with Prime Desert Safari. Compare morning and evening desert safari, dune buggy rides, quad bike adventures, and private desert safari camps with clear inclusions, pricing, and hotel pickup. Free cancellation, best price guarantee, and instant confirmation.",
-  alternates: { canonical: "https://primedesertsafari.com/" },
+  alternates: { canonical: "https://www.primedesertsafari.com/" },
   openGraph: {
     title: "Desert Safari Dubai & UAE Tours | Prime Desert Safari",
     description:
       "Book the best desert safari Dubai, Abu Dhabi, and Ras Al Khaimah tours with Prime Desert Safari. Clear inclusions, pricing, hotel pickup, free cancellation, and instant confirmation.",
     type: "website",
-    url: "https://primedesertsafari.com/",
+    url: "https://www.primedesertsafari.com/",
     siteName: "Prime Desert Safari",
-    images: [{ url: "https://primedesertsafari.com/Prime-Desert-Logo.png", alt: "Prime Desert Safari", width: 1200, height: 630 }],
+    images: [{ url: "https://www.primedesertsafari.com/Prime-Desert-Logo.png", alt: "Prime Desert Safari", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Desert Safari Dubai & UAE Tours | Prime Desert Safari",
     description:
       "Book the best desert safari Dubai, Abu Dhabi, and Ras Al Khaimah tours with Prime Desert Safari. Clear inclusions, pricing, hotel pickup, free cancellation, and instant confirmation.",
-    images: ["https://primedesertsafari.com/Prime-Desert-Logo.png"],
+    images: ["https://www.primedesertsafari.com/Prime-Desert-Logo.png"],
   },
   robots: { index: true, follow: true },
 };
@@ -60,8 +60,8 @@ export default function Home() {
     "@type": "Organization",
     name: "Prime Desert Safari",
     description: "Desert safari Dubai, Abu Dhabi, and Ras Al Khaimah tour operator. Book morning and evening desert safari, dune buggy, quad bike, and private desert safari camps with hotel pickup, BBQ dinner, and live entertainment.",
-    url: "https://primedesertsafari.com",
-    logo: "https://primedesertsafari.com/Prime-Desert-Logo.png",
+    url: "https://www.primedesertsafari.com",
+    logo: "https://www.primedesertsafari.com/Prime-Desert-Logo.png",
     telephone: "+971 50 133 2442",
     email: "bookings@primedesertsafari.com",
     address: {
@@ -69,7 +69,7 @@ export default function Home() {
       addressLocality: "Dubai",
       addressCountry: "AE"
     },
-    sameAs: ["https://primedesertsafari.com"]
+    sameAs: ["https://www.primedesertsafari.com"]
   };
 
   return (

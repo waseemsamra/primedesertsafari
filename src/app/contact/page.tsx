@@ -4,11 +4,11 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Contact Us",
   description: "Contact Prime Desert Safari for tour inquiries, bookings, changes, cancellations, and business details.",
-  alternates: { canonical: "/contact" },
+  alternates: { canonical: "https://www.primedesertsafari.com/contact" },
   openGraph: {
     title: "Contact Us | Prime Desert Safari",
     description: "Contact Prime Desert Safari for tour inquiries, bookings, changes, cancellations, and business details.",
-    url: "/contact",
+    url: "https://www.primedesertsafari.com/contact",
     type: "website",
   },
   twitter: {

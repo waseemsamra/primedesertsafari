@@ -3,11 +3,11 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Cookie Policy",
   description: "How Prime Desert Safari uses cookies and similar technologies for site functionality, analytics, and advertising measurement.",
-  alternates: { canonical: "/cookie-policy" },
+  alternates: { canonical: "https://www.primedesertsafari.com/cookie-policy" },
   openGraph: {
     title: "Cookie Policy",
     description: "How Prime Desert Safari uses cookies and similar technologies for site functionality, analytics, and advertising measurement.",
-    url: "/cookie-policy",
+    url: "https://www.primedesertsafari.com/cookie-policy",
     type: "website",
   },
   twitter: {

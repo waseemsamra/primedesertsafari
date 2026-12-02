@@ -3,11 +3,11 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Terms and Conditions",
   description: "Booking terms, pricing, guest responsibilities, and service conditions for Prime Desert Safari tours and experiences.",
-  alternates: { canonical: "/terms-and-conditions" },
+  alternates: { canonical: "https://www.primedesertsafari.com/terms-and-conditions" },
   openGraph: {
     title: "Terms and Conditions",
     description: "Booking terms, pricing, guest responsibilities, and service conditions for Prime Desert Safari tours and experiences.",
-    url: "/terms-and-conditions",
+    url: "https://www.primedesertsafari.com/terms-and-conditions",
     type: "website",
   },
   twitter: {

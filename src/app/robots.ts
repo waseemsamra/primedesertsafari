@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: ['/admin/', '/api/', '/search/'],
     },
-    sitemap: 'https://primedesertsafari.com/sitemap.xml',
+    sitemap: 'https://www.primedesertsafari.com/sitemap.xml',
   }
 }

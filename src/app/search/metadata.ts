@@ -3,11 +3,11 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Search Results | Prime Desert Safari",
   description: "Search tours and experiences across Dubai, Abu Dhabi & UAE.",
-  alternates: { canonical: "https://primedesertsafari.com/search" },
+  alternates: { canonical: "https://www.primedesertsafari.com/search" },
   openGraph: {
     title: "Search Results | Prime Desert Safari",
     description: "Search tours and experiences across Dubai, Abu Dhabi & UAE.",
-    url: "https://primedesertsafari.com/search",
+    url: "https://www.primedesertsafari.com/search",
     type: "website",
   },
   twitter: {

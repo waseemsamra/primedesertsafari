@@ -3,11 +3,11 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description: "How Prime Desert Safari collects, uses, and protects personal information when you browse, inquire, or book tours.",
-  alternates: { canonical: "/privacy-policy" },
+  alternates: { canonical: "https://www.primedesertsafari.com/privacy-policy" },
   openGraph: {
     title: "Privacy Policy",
     description: "How Prime Desert Safari collects, uses, and protects personal information when you browse, inquire, or book tours.",
-    url: "/privacy-policy",
+    url: "https://www.primedesertsafari.com/privacy-policy",
     type: "website",
   },
   twitter: {

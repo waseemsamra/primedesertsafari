@@ -5,11 +5,11 @@ export const metadata: Metadata = {
   title: "About Us",
   description:
     "About Prime Desert Safari — clear pricing, genuinely free cancellation up to 24 hours before your visit, and a real support team for Dubai desert safari, dhow cruise, water sport, and city attraction bookings.",
-  alternates: { canonical: "/about" },
+  alternates: { canonical: "https://www.primedesertsafari.com/about" },
   openGraph: {
     title: "About Us | Prime Desert Safari",
     description: "About Prime Desert Safari — clear pricing, genuinely free cancellation up to 24 hours before your visit.",
-    url: "/about",
+    url: "https://www.primedesertsafari.com/about",
     type: "website",
   },
   twitter: {

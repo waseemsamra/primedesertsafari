@@ -3,11 +3,11 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Cancellation and Refund Policy",
   description: "Cancellation, rescheduling, no-show, and refund information for Prime Desert Safari tour bookings.",
-  alternates: { canonical: "/cancellation-refund" },
+  alternates: { canonical: "https://www.primedesertsafari.com/cancellation-refund" },
   openGraph: {
     title: "Cancellation and Refund Policy",
     description: "Cancellation, rescheduling, no-show, and refund information for Prime Desert Safari tour bookings.",
-    url: "/cancellation-refund",
+    url: "https://www.primedesertsafari.com/cancellation-refund",
     type: "website",
   },
   twitter: {
