@@ -1,41 +1,47 @@
-"use client";
-import { useEffect, useState } from "react";
-import Link from "next/link";
-import { supabase } from "@/lib/supabase";
-import TourCard, { type TourCardTour } from "@/components/TourCard";
-import SignedImage from "@/components/SignedImage";
+import { Metadata } from "next";
+import Image from "next/image";
+import { getAllTours } from "@/lib/tours-server";
+import TourCard from "@/components/TourCard";
 
-type Tour = any;
+export const metadata: Metadata = {
+  title: "Trending Attractions | Prime Desert Safari",
+  description: "Most booked desert safaris, city tours, water parks and attractions across Dubai, Abu Dhabi & Ras Al Khaimah. See what's popular and book with confidence.",
+  alternates: { canonical: "https://www.primedesertsafari.com/trending-attractions" },
+  openGraph: {
+    title: "Trending Attractions | Prime Desert Safari",
+    description: "Most booked desert safaris, city tours, water parks and attractions across Dubai, Abu Dhabi & Ras Al Khaimah.",
+    url: "https://www.primedesertsafari.com/trending-attractions",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Trending Attractions | Prime Desert Safari",
+    description: "Most booked desert safaris, city tours, water parks and attractions across Dubai, Abu Dhabi & Ras Al Khaimah.",
+  },
+  robots: { index: true, follow: true },
+};
 
-export default function TrendingAttractionsPage() {
-  const [tours, setTours] = useState<Tour[]>([]);
-  const [loading, setLoading] = useState(true);
+const heroImage = "https://ik.imagekit.io/piwakgkp8/Dubai_at_Golden_Hour__Iconic_Attractions_6kvriTNqY.png";
 
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      setLoading(true);
-      const { data, error } = await supabase
-        .from("tours")
-        .select("*")
-        .eq("status", "Active")
-        .eq("is_trending", true)
-        .order("id", { ascending: false })
-        .limit(200);
-      if (!cancelled) {
-        if (!error && data) setTours(data as Tour[]);
-        setLoading(false);
-      }
-    })();
-    return () => { cancelled = true; };
-  }, []);
+async function getTrendingTours() {
+  const { getTrendingTours: getTrending } = await import("@/lib/tours-server");
+  return getTrending(50);
+}
 
-  const hero = "https://ik.imagekit.io/piwakgkp8/Dubai_at_Golden_Hour__Iconic_Attractions_6kvriTNqY.png";
+export default async function TrendingAttractionsPage() {
+  const tours = await getTrendingTours();
 
   return (
     <main>
       <section className="container" style={{ position: "relative", overflow: "hidden", borderRadius: 20, marginTop: 20, background: "#fff", height: 340, display: "flex", alignItems: "center", justifyContent: "center" }}>
-        <SignedImage src={hero} alt="Trending Attractions Dubai" width={1300} height={340} sizes="(max-width: 768px) 100vw, 1300px" style={{ objectFit: "cover", width: "100%", height: "100%", objectPosition: "center", display: "block" }} />
+        <Image
+          src={heroImage}
+          alt="Trending Attractions Dubai"
+          fill
+          priority
+          sizes="(max-width: 768px) 100vw, 1300px"
+          style={{ objectFit: "cover", width: "100%", height: "100%", objectPosition: "center", display: "block" }}
+        />
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(0,0,0,0.35), rgba(0,0,0,0.1))" }} />
         <div style={{ position: "absolute", bottom: 24, left: 24, right: 24, color: "#fff" }}>
           <h1 style={{ fontSize: 32, fontWeight: 800, margin: 0, textShadow: "0 2px 8px rgba(0,0,0,0.4)" }}>Trending Attractions</h1>
@@ -44,9 +50,7 @@ export default function TrendingAttractionsPage() {
       </section>
 
       <div className="container" style={{ padding: "40px 20px" }}>
-        {loading ? (
-          <div style={{ color: "#64748b", padding: 40 }}>Loading trending attractions...</div>
-        ) : tours.length === 0 ? (
+        {tours.length === 0 ? (
           <div style={{ color: "#64748b", padding: 40 }}>No trending attractions found.</div>
         ) : (
           <>

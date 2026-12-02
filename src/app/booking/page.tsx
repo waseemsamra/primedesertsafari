@@ -4,7 +4,7 @@ import { Suspense, useEffect, useState, type CSSProperties, type FormEvent } fro
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
-import SignedImage from '@/components/SignedImage';
+import Image from "next/image";
 
 type Tour = {
   title: string | null;
@@ -231,7 +231,15 @@ function BookingInner() {
         <aside className="bk-summary" style={{ position: 'sticky', top: 20, background: '#fff', border: '1px solid var(--border-color)', borderRadius: 16, overflow: 'hidden', boxShadow: '0 10px 30px rgba(0,0,0,0.04)' }}>
           <div style={{ position: 'relative', width: '100%', height: 200, background: '#f1f5f9' }}>
             {tour?.image_url
-              ? <SignedImage src={tour.image_url} alt={title} width={600} style={{ width: '100%', height: 200, objectFit: 'cover' }} />
+              ? <div style={{ position: "relative", width: "100%", height: "100%" }}>
+                  <Image
+                    src={tour.image_url}
+                    alt={title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 600px"
+                    style={{ width: '100%', height: 200, objectFit: 'cover' }}
+                  />
+                </div>
               : <div style={{ width: '100%', height: 200, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-light)' }}><i className="fas fa-image" style={{ fontSize: 34 }} /></div>}
           </div>
           <div style={{ padding: 20 }}>

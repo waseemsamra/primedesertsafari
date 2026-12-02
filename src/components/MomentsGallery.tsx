@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
-import SignedImage from "./SignedImage";
+import Image from "next/image";
 
 type Item = { title: string; image: string; href: string };
 
@@ -49,7 +49,17 @@ export default function MomentsGallery({ title = "Top Desert Safari Experiences 
       <div className="image-gallery moments-cards">
         {items.map((it) => (
           <Link key={it.title} href={it.href} className="moment-card" style={{ textDecoration: "none", color: "inherit" }}>
-            <SignedImage src={it.image} alt={it.title} width={400} height={300} loading="lazy" className="w-full h-auto object-cover" />
+            <div style={{ position: "relative", width: "100%", aspectRatio: "4/3", borderRadius: 12, overflow: "hidden" }}>
+              <Image
+                src={it.image}
+                alt={it.title}
+                fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                className="w-full h-auto object-cover"
+                style={{ objectFit: "cover" }}
+                loading="lazy"
+              />
+            </div>
             <p className="moment-card-title">{it.title}</p>
           </Link>
         ))}

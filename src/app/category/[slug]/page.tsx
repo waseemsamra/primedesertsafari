@@ -1,7 +1,7 @@
 import { Metadata } from "next";
-import TourCard from "@/components/TourCard";
-import SignedImageServer from "@/components/SignedImageServer";
+import Image from "next/image";
 import { getAllTours } from "@/lib/tours-server";
+import TourCardList from "@/components/TourCardList";
 
 const baseUrl = "https://www.primedesertsafari.com";
 
@@ -116,11 +116,11 @@ export default async function CategoryPage({
           marginBottom: 40,
         }}
       >
-        <SignedImageServer
+        <Image
           src={hero}
           alt={title}
-          width={1300}
-          height={420}
+          fill
+          priority
           sizes="(max-width: 768px) 100vw, 1300px"
           style={{ objectFit: heroFit, width: "100%", height: heroFit === "cover" ? "100%" : "auto", objectPosition: "center", display: "block" }}
         />
@@ -135,11 +135,7 @@ export default async function CategoryPage({
             No tours found for this category{locationFilter ? ` in ${locationFilter}` : ""}.
           </div>
         ) : (
-          <div className="category-cards-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 20 }}>
-            {filtered.map((t) => (
-              <TourCard key={t.id} tour={t} />
-            ))}
-          </div>
+          <TourCardList tours={filtered} />
         )}
       </div>
     </main>

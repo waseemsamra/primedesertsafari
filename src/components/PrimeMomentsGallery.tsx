@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
-import SignedImage from './SignedImage';
+import Image from "next/image";
 
 type Item = { id: number; image_url: string; alt_text?: string | null };
 
@@ -59,7 +59,17 @@ export default function PrimeMomentsGallery() {
       </div>
       <div className="image-gallery prime-moments-gallery">
         {items.map((it, i) => (
-          <SignedImage key={it.id} src={it.image_url} alt={it.alt_text || `Moment ${i + 1}`} loading="lazy" onError={(e) => { (e.currentTarget as HTMLImageElement).style.opacity = '0.3'; }} />
+          <div key={it.id} style={{ position: "relative", width: "100%", aspectRatio: "4/3", borderRadius: 12, overflow: "hidden" }}>
+            <Image
+              src={it.image_url}
+              alt={it.alt_text || `Moment ${i + 1}`}
+              fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+              style={{ objectFit: "cover" }}
+              loading="lazy"
+              onError={(e) => { (e.currentTarget as HTMLImageElement).style.opacity = '0.3'; }}
+            />
+          </div>
         ))}
       </div>
       {note ? <p style={{ color: '#b45309', fontSize: 12, marginTop: 8 }}>Moments CMS: {note}</p> : null}

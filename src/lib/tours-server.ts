@@ -40,6 +40,7 @@ export type TourRecord = {
   og_image?: string | null;
   canonical_url?: string | null;
   focus_keyword?: string | null;
+  is_trending?: boolean | null;
 };
 
 async function rest(pathAndQuery: string, fresh = false): Promise<unknown> {
@@ -70,5 +71,10 @@ export async function getRelatedTours(excludeId: number, limit = 4): Promise<Tou
 
 export async function getAllTours(limit = 200): Promise<TourRecord[]> {
   const rows = (await rest(`tours?select=*&order=id.desc&limit=${limit}`)) as TourRecord[] | null;
+  return rows ?? [];
+}
+
+export async function getTrendingTours(limit = 50): Promise<TourRecord[]> {
+  const rows = (await rest(`tours?status=eq.Active&is_trending=eq.true&select=*&order=id.desc&limit=${limit}`)) as TourRecord[] | null;
   return rows ?? [];
 }

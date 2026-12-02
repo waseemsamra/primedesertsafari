@@ -1,14 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
-import Hero from "@/components/Hero";
-import ToursSlider from "@/components/ToursSlider";
-import MomentsGallery from "@/components/MomentsGallery";
-import OurExperiences from "@/components/OurExperiences";
-import TrendingAttractions from "@/components/TrendingAttractions";
-import PrimeMomentsGallery from "@/components/PrimeMomentsGallery";
-import CityTours from "@/components/CityTours";
-import HomeFaq from "@/components/HomeFaq";
+import HomeDynamicContent from "@/components/HomeDynamicContent";
 
 export const metadata: Metadata = {
   title: "Desert Safari Dubai & UAE Tours | Prime Desert Safari",
@@ -79,23 +72,8 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <style dangerouslySetInnerHTML={{ __html: inlineStyle }} />
-      <Hero />
-      <section className="container" style={{ marginTop: 60 }}>
-        <h1 style={{ fontSize: '1.5rem', fontWeight: 700, margin: '0 0 8px', color: '#1e293b' }}>Desert Safari Dubai & UAE Tours | Prime Desert Safari</h1>
-        <p style={{ margin: 0, color: '#475569', lineHeight: 1.6, fontSize: '15px' }}>
-          Book the best desert safari Dubai, desert safari Abu Dhabi, and desert safari Ras Al Khaimah tours with Prime Desert Safari. Compare morning and evening desert safari, dune buggy rides, quad bike adventures, and private desert safari camps with clear inclusions, pricing, and hotel pickup. Free cancellation, best price guarantee, and instant confirmation.
-        </p>
-      </section>
-      <MomentsGallery title="Top Desert Safari Experiences in UAE" />
-      <ToursSlider title="Best Desert Safari Dubai Tours" location="Dubai" category="desert" viewAllHref="/category/desert-adventures?location=Dubai" />
-      <ToursSlider title="Desert Safari Abu Dhabi Tours" location="Abu Dhabi" category="desert" viewAllHref="/category/desert-adventures?location=Abu%20Dhabi" />
-      <ToursSlider title="Desert Safari Ras Al Khaimah Tours" location="Ras Al Khaimah" category="desert" viewAllHref="/category/desert-adventures?location=Ras%20Al%20Khaimah" />
-      <OurExperiences />
-      <TrendingAttractions />
-      <CityTours />
+      <HomeDynamicContent />
       <div dangerouslySetInnerHTML={{ __html: processedMain }} />
-      <PrimeMomentsGallery />
-      <HomeFaq />
     </>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import SignedImage from "./SignedImage";
+import Image from "next/image";
 
 export type TourCardTour = {
   id: number | string;
@@ -17,6 +17,7 @@ export type TourCardTour = {
   gallery?: unknown;
   is_trending?: boolean | null;
   short_description?: string | null;
+  reviews?: number | null;
   [key: string]: unknown;
 };
 
@@ -28,7 +29,17 @@ export default function TourCard({ tour }: { tour: TourCardTour }) {
   return (
     <Link href={href} className="tour-card-link" style={{ textDecoration: "none", color: "inherit" }}>
       <div className="tour-card">
-        <SignedImage src={img} alt={tour.title || "Tour"} width={400} loading="lazy" className="tour-card-img" />
+        <div className="tour-card-img-wrapper" style={{ position: "relative", width: "100%", aspectRatio: "4/3", overflow: "hidden", borderRadius: "12px 12px 0 0" }}>
+          <Image
+            src={img}
+            alt={tour.title || "Tour"}
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+            className="tour-card-img"
+            style={{ objectFit: "cover", transition: "transform 0.3s ease" }}
+            loading="lazy"
+          />
+        </div>
         <div className="tour-card-body">
           <div className="tour-card-category">{tour.category || "Tour"}</div>
           <div className="tour-card-title" title={tour.title || undefined}>{tour.title}</div>

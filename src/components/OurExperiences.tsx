@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
-import SignedImage from "./SignedImage";
+import Image from "next/image";
 
 type Category = { id: number; name: string; image_url?: string | null };
 
@@ -45,7 +45,20 @@ export default function OurExperiences() {
           const href = `/category/${encodeURIComponent(slugify(name) || name)}`;
           return (
             <Link key={it.id ?? name} href={href} className="circle-cat" style={{ textDecoration: "none", color: "inherit" }}>
-              {it.image_url ? <SignedImage src={it.image_url} alt={name} width={200} loading="lazy" /> : <div style={{ width: "100%", aspectRatio: "1/1", borderRadius: "50%", background: "#e2e8f0", marginBottom: 15 }} />}
+              {it.image_url ? (
+                <div style={{ position: "relative", width: 120, height: 120, borderRadius: "50%", overflow: "hidden", margin: "0 auto 15px" }}>
+                  <Image
+                    src={it.image_url}
+                    alt={name}
+                    fill
+                    sizes="120px"
+                    style={{ objectFit: "cover" }}
+                    loading="lazy"
+                  />
+                </div>
+              ) : (
+                <div style={{ width: "100%", aspectRatio: "1/1", borderRadius: "50%", background: "#e2e8f0", marginBottom: 15 }} />
+              )}
               <p>{name}</p>
             </Link>
           );

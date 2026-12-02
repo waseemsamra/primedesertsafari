@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
-import SignedImage from "./SignedImage";
+import Image from "next/image";
 
 type Slide = { img: string; title: string; desc: string };
 
@@ -46,7 +46,16 @@ export default function Hero() {
   return (
     <div className="container" style={{ marginBottom: 40 }}>
       <section className="hero" style={{ position: "relative", minHeight: 400 }}>
-        <SignedImage src={s.img} alt={s.title || "Hero slide"} width={960} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+        <div style={{ position: "relative", width: "100%", height: "100%", minHeight: 400, borderRadius: 20, overflow: "hidden" }}>
+          <Image
+            src={s.img}
+            alt={s.title || "Hero slide"}
+            fill
+            priority
+            sizes="(max-width: 768px) 100vw, 1200px"
+            style={{ objectFit: "cover", width: "100%", height: "100%" }}
+          />
+        </div>
         <div className="hero-content">
           {s.title ? <h1>{s.title}</h1> : null}
           {s.desc ? <p>{s.desc}</p> : null}

@@ -1,11 +1,20 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import Script from "next/script";
+import { Poppins } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ImageProtection from "@/components/ImageProtection";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://primedesertsafari.com";
+const poppins = Poppins({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-poppins",
+  weight: ["300", "400", "500", "600", "700"],
+});
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.primedesertsafari.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -37,23 +46,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={poppins.variable}>
       <head>
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-        <script async src="https://www.googletagmanager.com/gtm.js?id=AW-926554409"></script>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'AW-926554409');
-              gtag('config', 'G-7VQPHWLYXS');
-            `,
-          }}
-        />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
-      <body>
+      <body className={poppins.className}>
         <ImageProtection />
         <Suspense fallback={null}>
           <Header />
@@ -67,7 +65,24 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <i className="fab fa-whatsapp" style={{ fontSize: 28 }} />
           </a>
         </div>
-        <script
+        <Script strategy="afterInteractive" src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" />
+        <Script strategy="afterInteractive" src="https://www.googletagmanager.com/gtm.js?id=AW-926554409" />
+        <Script
+          id="gtag-config"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'AW-926554409');
+              gtag('config', 'G-7VQPHWLYXS');
+            `,
+          }}
+        />
+        <Script
+          id="tawk"
+          strategy="lazyOnload"
           dangerouslySetInnerHTML={{
             __html: `
               var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();

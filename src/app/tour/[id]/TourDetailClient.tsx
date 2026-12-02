@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode, type CSSProperties } from "react";
 import Link from "next/link";
-import SignedImage from "@/components/SignedImage";
+import Image from "next/image";
 import type { TourRecord, TourFeature, TourItinerary } from "@/lib/tours-server";
 import "./tour-detail.css";
 
@@ -131,13 +131,9 @@ function MarkdownRenderer({ text }: { text?: string | null }) {
 export default function TourDetailClient({
   tour,
   related,
-  heroSrc,
-  heroExpiresAt = 0,
 }: {
   tour: TourRecord;
   related: TourRecord[];
-  heroSrc?: string;
-  heroExpiresAt?: number;
 }) {
   const gallery = asArray<string>(tour.gallery).filter(Boolean);
   const imgs = gallery.length ? gallery : tour.image_url ? [tour.image_url] : [placeholder];
@@ -176,27 +172,47 @@ export default function TourDetailClient({
 
         <h1 className="page-title">{tour.title || "Tour"}</h1>
         <p className="sub-title">By Madinat al Nojoom</p>
-
         <div className="gallery-wrapper">
           <div className="gallery-main">
-            <SignedImage
-              src={mainImg || imgs[0]}
-              alt={tour.title || "Tour"}
-              width={800}
-              initialSrc={mainImg === imgs[0] ? heroSrc : undefined}
-              initialExpiresAt={mainImg === imgs[0] ? heroExpiresAt : 0}
-            />
+            <div style={{ position: "relative", width: "100%", aspectRatio: "16/9", borderRadius: 16, overflow: "hidden" }}>
+              <Image
+                src={mainImg || imgs[0]}
+                alt={tour.title || "Tour"}
+                fill
+                priority
+                sizes="(max-width: 768px) 100vw, 1200px"
+                style={{ objectFit: "cover", width: "100%", height: "100%" }}
+              />
+            </div>
           </div>
           <div className="gallery-thumbs">
             {imgs.map((src, i) => (
               <div className={`gallery-thumb-item ${i === 0 ? "active" : ""}`} key={i} onClick={() => setMainImg(src)}>
-                <SignedImage src={src} alt={`${tour.title || "Tour"} ${i + 1}`} width={200} loading="lazy" />
+                <div style={{ position: "relative", width: "100%", aspectRatio: "4/3", borderRadius: 8, overflow: "hidden" }}>
+                  <Image
+                    src={src}
+                    alt={`${tour.title || "Tour"} ${i + 1}`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 200px"
+                    style={{ objectFit: "cover" }}
+                    loading="lazy"
+                  />
+                </div>
               </div>
             ))}
           </div>
           {imgs.slice(1, 5).map((src, i) => (
             <div className="gallery-side-item" key={i}>
-              <SignedImage src={src} alt={`${tour.title || "Tour"} ${i + 2}`} width={400} loading="lazy" />
+              <div style={{ position: "relative", width: "100%", aspectRatio: "4/3", borderRadius: 8, overflow: "hidden" }}>
+                <Image
+                  src={src}
+                  alt={`${tour.title || "Tour"} ${i + 2}`}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 400px"
+                  style={{ objectFit: "cover" }}
+                  loading="lazy"
+                />
+              </div>
             </div>
           ))}
         </div>
@@ -347,8 +363,17 @@ export default function TourDetailClient({
               {related.map((r) => (
                 <Link href={tourHref(r)} className="card" key={r.id}>
                   <div className="card-img">
-                    <SignedImage src={r.image_url || placeholder} alt={r.title || "Tour"} width={400} loading="lazy" />
-                    {(r.discount || r.badge) && <span className={`badge-tag ${r.discount ? "red" : ""}`}>{r.discount || r.badge}</span>}
+                    <div style={{ position: "relative", width: "100%", aspectRatio: "4/3", borderRadius: "12px 12px 0 0", overflow: "hidden" }}>
+                      <Image
+                        src={r.image_url || placeholder}
+                        alt={r.title || "Tour"}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 400px"
+                        style={{ objectFit: "cover" }}
+                        loading="lazy"
+                      />
+                      {(r.discount || r.badge) && <span className={`badge-tag ${r.discount ? "red" : ""}`}>{r.discount || r.badge}</span>}
+                    </div>
                   </div>
                   <div className="card-body">
                     <div className="card-category">{r.category || "Tour"}</div>
