@@ -47,7 +47,7 @@ export default function Header() {
         .eq("status", "Active")
         .limit(5);
       setSuggestions(data ?? []);
-      setShowSuggestions(data && data.length > 0);
+      setShowSuggestions(Boolean(data && data.length > 0));
     }, 300);
     return () => clearTimeout(t);
   }, [q]);
