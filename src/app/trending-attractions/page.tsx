@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import { getAllTours } from "@/lib/tours-server";
 import TourCard from "@/components/TourCard";
-import HeroImage from "@/components/HeroImage";
+import PageHero from "@/components/PageHero";
 
 export const metadata: Metadata = {
   title: "Trending Attractions | Prime Desert Safari",
@@ -33,10 +33,10 @@ export default async function TrendingAttractionsPage() {
 
   return (
     <main>
-      <HeroImage
+      <PageHero
         src={heroImage}
         alt="Trending Attractions Dubai"
-        height={340}
+        desktopHeight={340}
         mobileHeight={260}
       />
       <div className="container" style={{ padding: "20px 20px" }}>

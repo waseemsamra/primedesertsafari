@@ -1,8 +1,7 @@
 import { Metadata } from "next";
-import Image from "next/image";
 import { getAllTours } from "@/lib/tours-server";
 import TourCardList from "@/components/TourCardList";
-import HeroImage from "@/components/HeroImage";
+import PageHero from "@/components/PageHero";
 
 const baseUrl = "https://www.primedesertsafari.com";
 
@@ -99,14 +98,17 @@ export default async function CategoryPage({
 
   const hero = heroImages[s] || defaultHero;
   const heroFit = s === "desert-adventures" ? "cover" : "contain";
+  const desktopHeight = 420;
+  const mobileHeight = 280;
 
   return (
     <main>
-      <HeroImage
+      <PageHero
         src={hero}
         alt={title}
-        height={420}
-        mobileHeight={280}
+        desktopHeight={desktopHeight}
+        mobileHeight={mobileHeight}
+        objectFit={heroFit}
       />
       <div className="container" style={{ padding: "40px 20px" }}>
         {filtered.length === 0 ? (

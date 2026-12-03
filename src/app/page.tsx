@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
 import { supabase } from "@/lib/supabase";
-import HeroImage from "@/components/HeroImage";
+import PageHero from "@/components/PageHero";
 import HomeDynamicContent from "@/components/HomeDynamicContent";
 
 export const metadata: Metadata = {
@@ -96,16 +96,16 @@ export default async function Home() {
       />
       <style dangerouslySetInnerHTML={{ __html: inlineStyle }} />
       {slide ? (
-        <HeroImage
+        <PageHero
           src={slide.img}
           alt={slide.title || "Hero slide"}
-          title={slide.title}
-          desc={slide.desc}
+          desktopHeight={500}
+          mobileHeight={300}
         />
       ) : (
-        <section className="container hero-section" style={{ marginBottom: 0 }}>
-          <section className="hero" style={{ background: "#0f172a", height: "500px" }} />
-        </section>
+        <div style={{ padding: "0 10%", marginBottom: 0 }}>
+          <div style={{ height: 500, borderRadius: 20, overflow: "hidden", background: "#0f172a" }} />
+        </div>
       )}
       <HomeDynamicContent />
       <div dangerouslySetInnerHTML={{ __html: processedMain }} />
