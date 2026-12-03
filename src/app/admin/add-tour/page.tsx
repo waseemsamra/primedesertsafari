@@ -274,11 +274,11 @@ function AddTourInner() {
         console.log('[Client] Uploading file:', file.name, 'size:', file.size);
         const url = await uploadToImageKit(file);
         console.log('[Client] Upload success:', url);
-        uploaded.push({ url });
+        uploaded.push({ id: `upload-${Date.now()}-${Math.random().toString(36).slice(2)}`, url });
       }
       setGallery((g) => {
         const base = g.length === 1 && !g[0].url ? [] : g;
-        const next = [...base, ...uploaded.map(u => ({ ...u, id: `upload-${Date.now()}-${Math.random().toString(36).slice(2)}` }))];
+        const next = [...base, ...uploaded];
         if (!next.some((x) => x.cover) && next.length) next[0].cover = true;
         return next;
       });
