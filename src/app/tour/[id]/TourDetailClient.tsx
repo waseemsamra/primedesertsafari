@@ -174,7 +174,7 @@ export default function TourDetailClient({
         <p className="sub-title">By Madinat al Nojoom</p>
         <div className="gallery-wrapper">
           <div className="gallery-main">
-            <div style={{ position: "relative", width: "100%", aspectRatio: "16/9", overflow: "hidden" }}>
+            <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden" }}>
               <Image
                 src={mainImg || imgs[0]}
                 alt={tour.title || "Tour"}
@@ -189,14 +189,14 @@ export default function TourDetailClient({
           <div className="gallery-thumbs">
             {imgs.map((src, i) => (
               <div className={`gallery-thumb-item ${i === 0 ? "active" : ""}`} key={i} onClick={() => setMainImg(src)}>
-                <div style={{ position: "relative", width: "100%", aspectRatio: "4/3", overflow: "hidden" }}>
+                <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden" }}>
                   <Image
                     src={src}
                     alt={`${tour.title || "Tour"} ${i + 1}`}
                     width={200}
                     height={150}
                     sizes="(max-width: 768px) 100vw, 200px"
-                    style={{ objectFit: "cover" }}
+                    style={{ objectFit: "cover", width: "100%", height: "100%" }}
                     loading="lazy"
                   />
                 </div>
@@ -205,14 +205,14 @@ export default function TourDetailClient({
           </div>
           {imgs.slice(1, 5).map((src, i) => (
             <div className="gallery-side-item" key={i}>
-              <div style={{ position: "relative", width: "100%", aspectRatio: "4/3", overflow: "hidden" }}>
+              <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden" }}>
                 <Image
                   src={src}
                   alt={`${tour.title || "Tour"} ${i + 2}`}
                   width={400}
                   height={300}
                   sizes="(max-width: 768px) 100vw, 400px"
-                  style={{ objectFit: "cover" }}
+                  style={{ objectFit: "cover", width: "100%", height: "100%" }}
                   loading="lazy"
                 />
               </div>
