@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import PageHero from "@/components/PageHero";
 import HomeDynamicContent from "@/components/HomeDynamicContent";
@@ -108,6 +109,20 @@ export default async function Home() {
       )}
       <HomeDynamicContent />
       <div dangerouslySetInnerHTML={{ __html: processedMain }} />
+      <section className="container" style={{ padding: "8px 0 56px" }} aria-label="Desert safari tours and experiences">
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 700, margin: "0 0 10px", color: "#1e293b" }}>Desert Safari Tours &amp; Experiences</h2>
+        <p style={{ margin: "0 0 14px", color: "#475569", lineHeight: 1.6, fontSize: "15px" }}>
+          Explore the full range of desert safari tours across the UAE — morning desert safari, evening desert safari, private desert safari camps, dune buggy and quad bike desert safari adventures in Dubai, Abu Dhabi and Ras Al Khaimah, with hotel pickup, BBQ dinner and live entertainment.
+        </p>
+        <ul style={{ display: "flex", flexWrap: "wrap", gap: "10px 18px", listStyle: "none", padding: 0, margin: 0, fontSize: "15px", lineHeight: 1.8 }}>
+          <li><Link href="/category/desert-adventures">Desert safari Dubai tours</Link></li>
+          <li><Link href="/category/desert-adventures?location=Dubai">Evening desert safari Dubai</Link></li>
+          <li><Link href="/category/desert-adventures?location=Abu%20Dhabi">Desert safari Abu Dhabi</Link></li>
+          <li><Link href="/category/desert-adventures?location=Ras%20Al%20Khaimah">Desert safari Ras Al Khaimah</Link></li>
+          <li><Link href="/tours">All desert safari tours</Link></li>
+          <li><Link href="/trending-attractions">Trending desert safari experiences</Link></li>
+        </ul>
+      </section>
     </>
   );
 }
