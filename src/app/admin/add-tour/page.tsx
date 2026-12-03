@@ -43,7 +43,9 @@ async function uploadToImageKit(file: File): Promise<string> {
     body: JSON.stringify({ file: dataUrl, fileName: file.name }),
   });
   const json = await res.json();
-  if (!res.ok || !json.url) throw new Error(json.error || 'Image upload failed');
+  if (!res.ok || !json.url) {
+    throw new Error(json.error || `Upload failed (${res.status})`);
+  }
   return json.url as string;
 }
 
