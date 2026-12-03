@@ -189,8 +189,10 @@ body {
             margin-top: 0;
             border-radius: 20px;
             overflow: hidden;
-            height: 500px;
-            aspect-ratio: 3 / 1;
+            height: 400px;
+        }
+        @media (max-width: 768px) {
+            .hero { height: auto; aspect-ratio: 3 / 1; }
         }
         .hero img {
             width: 100%;
@@ -235,7 +237,9 @@ body {
             overflow: hidden;
             border-radius: 20px;
             height: 420px;
-            aspect-ratio: 3 / 1;
+        }
+        @media (max-width: 768px) {
+            .category-hero { height: auto; aspect-ratio: 3 / 1; }
         }
         .category-hero img {
             width: 100%;
@@ -272,7 +276,9 @@ body {
             overflow: hidden;
             border-radius: 20px;
             height: 320px;
-            aspect-ratio: 3 / 1;
+        }
+        @media (max-width: 768px) {
+            .tours-hero { height: auto; aspect-ratio: 3 / 1; }
         }
         .tours-hero img {
             width: 100%;
@@ -309,7 +315,9 @@ body {
             overflow: hidden;
             border-radius: 20px;
             height: 340px;
-            aspect-ratio: 3 / 1;
+        }
+        @media (max-width: 768px) {
+            .trending-hero { height: auto; aspect-ratio: 3 / 1; }
         }
         .trending-hero img {
             width: 100%;
