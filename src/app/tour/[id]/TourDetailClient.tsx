@@ -3,6 +3,7 @@
 import { useState, type ReactNode, type CSSProperties } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import type { TourRecord, TourFeature, TourItinerary } from "@/lib/tours-server";
 import "./tour-detail.css";
 
@@ -156,6 +157,7 @@ export default function TourDetailClient({
   const tourHref = (t: TourRecord) => `/tour/${t.slug || t.id}`;
   const toggle = (k: string) => setOpen((o) => ({ ...o, [k]: !o[k] }));
   const travelersLabel = `${adults} Adult${adults > 1 ? "s" : ""}${children > 0 ? `, ${children} Child${children > 1 ? "ren" : ""}` : ""}`;
+  const router = useRouter();
   const stepBtn: CSSProperties = { width: 30, height: 30, borderRadius: 7, border: "1px solid var(--border-color)", background: "#f1f5f9", color: "var(--text-dark)", fontSize: 16, fontWeight: 700, cursor: "pointer", lineHeight: 1 };
 
   return (
@@ -357,7 +359,7 @@ export default function TourDetailClient({
                   {(packages.length ? packages : ["Standard Package", "VIP Package"]).map((v, i) => <option key={`pkg-${i}`} value={v}>{v}</option>)}
                 </select>
               </div>
-              <Link href={bookingHref} className="btn-add-cart">Book Now</Link>
+              <button type="button" className="btn-add-cart" onClick={() => router.push(`/booking?id=${tour.id}&title=${encodeURIComponent(tour.title || "")}&price=${tour.price ?? ""}&date=${encodeURIComponent(bookingDate)}&travelers=${encodeURIComponent(travelersLabel)}&package=${encodeURIComponent(selectedPkg)}&vehicle=${encodeURIComponent(selectedVeh)}`)}>Book Now</button>
               {tour.status && tour.status !== "Active" && <p style={{ marginTop: 10, fontSize: 12, color: "#ef4444" }}>Currently unavailable</p>}
             </div>
           </div>
@@ -411,7 +413,7 @@ export default function TourDetailClient({
       {/* Mobile bottom Book Now bar */}
       <div className="mobile-book-bar">
         <div className="mobile-book-price">{tour.price != null ? `AED ${Number(tour.price).toLocaleString()}` : "Price on request"}</div>
-        <Link href={bookingHref} className="mobile-book-btn">Book Now</Link>
+        <button type="button" className="mobile-book-btn" onClick={() => router.push(`/booking?id=${tour.id}&title=${encodeURIComponent(tour.title || "")}&price=${tour.price ?? ""}&date=${encodeURIComponent(bookingDate)}&travelers=${encodeURIComponent(travelersLabel)}&package=${encodeURIComponent(selectedPkg)}&vehicle=${encodeURIComponent(selectedVeh)}`)}>Book Now</button>
       </div>
     </div>
   );
