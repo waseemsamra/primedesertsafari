@@ -1,15 +1,13 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Hero from "@/components/Hero";
 
-const Hero = dynamic(() => import("@/components/Hero"), { ssr: false, loading: () => <div className="container"><section className="hero" style={{ minHeight: 320, background: "#0f172a" }} /></div> });
 const ToursSlider = dynamic(() => import("@/components/ToursSlider"), { ssr: false, loading: () => <div className="container" style={{ marginTop: 40 }} /> });
 const MomentsGallery = dynamic(() => import("@/components/MomentsGallery"), { ssr: false, loading: () => <div className="container moments-gallery-section" style={{ marginTop: 40, minHeight: 160 }} /> });
 const OurExperiences = dynamic(() => import("@/components/OurExperiences"), { ssr: false, loading: () => <div className="container" style={{ marginTop: 40 }} /> });
-const TrendingAttractions = dynamic(() => import("@/components/TrendingAttractions"), { ssr: false, loading: () => <div className="container" style={{ marginTop: 40 }} /> });
 const CityTours = dynamic(() => import("@/components/CityTours"), { ssr: false, loading: () => <div className="container" style={{ marginTop: 40 }} /> });
 const HomeFaq = dynamic(() => import("@/components/HomeFaq"), { ssr: false, loading: () => <div className="container" style={{ marginTop: 40 }} /> });
-const PrimeMomentsGallery = dynamic(() => import("@/components/PrimeMomentsGallery"), { ssr: false, loading: () => <div className="container prime-moments-section" style={{ marginTop: 40, marginBottom: 10, minHeight: 160 }} /> });
 
 export default function HomeDynamicContent() {
   return (
@@ -24,11 +22,8 @@ export default function HomeDynamicContent() {
       <MomentsGallery title="Top Desert Safari Experiences in UAE" />
       <ToursSlider title="Best Desert Safari Dubai Tours" location="Dubai" category="desert" viewAllHref="/category/desert-adventures?location=Dubai" />
       <ToursSlider title="Desert Safari Abu Dhabi Tours" location="Abu Dhabi" category="desert" viewAllHref="/category/desert-adventures?location=Abu%20Dhabi" />
-      <ToursSlider title="Desert Safari Ras Al Khaimah Tours" location="Ras Al Khaimah" category="desert" viewAllHref="/category/desert-adventures?location=Ras%20Al%20Khaimah" />
       <OurExperiences />
-      <TrendingAttractions />
       <CityTours />
-      <PrimeMomentsGallery />
       <HomeFaq />
     </>
   );

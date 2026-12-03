@@ -1,48 +1,38 @@
-"use client";
-import { useEffect, useState } from "react";
+import { Metadata } from "next";
 import { supabase } from "@/lib/supabase";
 import Image from "next/image";
 
 type Slide = { img: string; title: string; desc: string };
 
-export default function Hero() {
-  const [slides, setSlides] = useState<Slide[]>([]);
-  const [loaded, setLoaded] = useState(false);
-  const [i, setI] = useState(0);
+async function getHeroSlides(): Promise<Slide[]> {
+  const { data, error } = await supabase
+    .from("hero_slides")
+    .select("title,description,image_url,status,sort_order")
+    .eq("status", "Active")
+    .order("sort_order", { ascending: true })
+    .order("id", { ascending: true });
+  if (!error && data?.length) {
+    return data.map((r: any) => ({
+      img: r.image_url,
+      title: r.title || "",
+      desc: r.description || "",
+    }));
+  }
+  return [];
+}
 
-  useEffect(() => {
-    (async () => {
-      const { data, error } = await supabase
-        .from("hero_slides")
-        .select("title,description,image_url,status,sort_order")
-        .eq("status", "Active")
-        .order("sort_order", { ascending: true })
-        .order("id", { ascending: true });
-      if (!error && data?.length) {
-        setSlides(data.map((r: any) => ({
-          img: r.image_url,
-          title: r.title || "",
-          desc: r.description || "",
-        })));
-      } else {
-        setSlides([]);
-      }
-      setLoaded(true);
-      setI(0);
-    })();
-  }, []);
+export default async function Hero() {
+  const slides = await getHeroSlides();
 
-  useEffect(() => {
-    if (slides.length <= 1) return;
-    const t = setInterval(() => setI((p) => (p + 1) % slides.length), 4000);
-    return () => clearInterval(t);
-  }, [slides.length]);
+  if (!slides.length) {
+    return (
+      <div className="container">
+        <section className="hero" style={{ minHeight: 320, background: "#0f172a" }} />
+      </div>
+    );
+  }
 
-  if (!loaded) return <div className="container"><section className="hero" style={{ minHeight: 320, background: "#0f172a" }} /></div>;
-  if (!slides.length) return null;
-
-  const s = slides[i % slides.length];
-  if (!s) return null;
+  const s = slides[0];
   return (
     <div className="container" style={{ marginBottom: 40 }}>
       <section className="hero" style={{ position: "relative", minHeight: 400 }}>
