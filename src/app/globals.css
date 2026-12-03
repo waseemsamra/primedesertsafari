@@ -75,13 +75,13 @@ body {
             padding: 0 10% !important;
         }
 
-        /* Minimal gap between sections - responsive */
+        /* No gap between sections */
         section.container + section.container {
-            margin-top: 8px;
+            margin-top: 0;
         }
         @media (max-width: 768px) {
             section.container + section.container {
-                margin-top: 4px;
+                margin-top: 0;
             }
         }
 
@@ -186,7 +186,7 @@ body {
         }
         .hero {
             position: relative;
-            margin-top: 5px;
+            margin-top: 0;
             border-radius: 20px;
             overflow: hidden;
             height: 500px;
@@ -651,7 +651,7 @@ body {
             .nav-container { flex-wrap: wrap; }
             .search-bar { order: 3; width: 100%; margin: 15px 0 0; }
             .main-menu ul { overflow-x: auto; white-space: nowrap; padding-bottom: 10px; }
-            .hero { height: 300px; margin-top: 5px; }
+            .hero { height: 300px; margin-top: 0; }
             .hero img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
             .hero-content { width: 90%; padding: 0 10px; }
             .hero-content h1 { font-size: 24px; line-height: 1.2; margin-bottom: 6px; }

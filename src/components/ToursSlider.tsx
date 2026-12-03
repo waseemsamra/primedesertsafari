@@ -47,7 +47,7 @@ export default function ToursSlider({
   const scroll = (d: number) => ref.current?.scrollBy({ left: d, behavior: "smooth" });
 
   return (
-    <section className="container" style={{ marginTop: 40 }}>
+    <section className="container">
       <div className="section-head" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12, gap: 12 }}>
         <h2 className="slider-section-title">{title}</h2>
         <div className="slider-section-actions section-head-actions" style={{ display: "flex", gap: 8, alignItems: "center" }}>
