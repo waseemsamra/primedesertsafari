@@ -43,7 +43,7 @@ export default async function Hero() {
             height={400}
             priority
             sizes="(max-width: 768px) 100vw, 1200px"
-            style={{ objectFit: "cover", width: "100%", height: "100%", borderRadius: 20 }}
+            style={{ objectFit: "cover", width: "100%", height: "auto", borderRadius: 20 }}
           />
         </div>
         <div className="hero-content sr-only">
