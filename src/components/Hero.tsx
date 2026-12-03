@@ -1,30 +1,30 @@
-import { Metadata } from "next";
 import { supabase } from "@/lib/supabase";
 import Image from "next/image";
 
-type Slide = { img: string; title: string; desc: string };
-
-async function getHeroSlides(): Promise<Slide[]> {
+async function getHeroSlide(): Promise<{ img: string; title: string; desc: string } | null> {
   const { data, error } = await supabase
     .from("hero_slides")
-    .select("title,description,image_url,status,sort_order")
+    .select("title,description,image_url")
     .eq("status", "Active")
     .order("sort_order", { ascending: true })
-    .order("id", { ascending: true });
-  if (!error && data?.length) {
-    return data.map((r: any) => ({
-      img: r.image_url,
-      title: r.title || "",
-      desc: r.description || "",
-    }));
+    .order("id", { ascending: true })
+    .limit(1)
+    .single();
+  
+  if (!error && data) {
+    return {
+      img: data.image_url,
+      title: data.title || "",
+      desc: data.description || "",
+    };
   }
-  return [];
+  return null;
 }
 
 export default async function Hero() {
-  const slides = await getHeroSlides();
+  const s = await getHeroSlide();
 
-  if (!slides.length) {
+  if (!s) {
     return (
       <div className="container">
         <section className="hero" style={{ minHeight: 320, background: "#0f172a" }} />
@@ -32,10 +32,9 @@ export default async function Hero() {
     );
   }
 
-  const s = slides[0];
   return (
-      <div className="container" style={{ marginBottom: 0 }}>
-      <section className="hero" style={{ position: "relative", minHeight: 400 }}>
+    <div className="container" style={{ marginBottom: 0 }}>
+      <section className="hero" style={{ position: "relative" }}>
         <div style={{ position: "relative", width: "100%", height: "100%", minHeight: 400, borderRadius: 20, overflow: "hidden" }}>
           <Image
             src={s.img}
