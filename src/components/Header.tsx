@@ -90,8 +90,8 @@ export default function Header() {
             <img src="/Prime-Desert-Logo.png" alt="Prime Desert Safari" className="brand-logo" />
           </Link>
 
-          <div ref={searchRef} className="search-wrapper" style={{ position: "relative", flex: 1, maxWidth: 700 }}>
-            <form className="search-bar" onSubmit={onSubmit} role="search">
+          <div ref={searchRef} className="search-wrapper" style={{ position: "relative", flex: 1, maxWidth: 900 }}>
+            <form className="search-bar" onSubmit={onSubmit} role="search" style={{ display: "flex", alignItems: "center", width: "100%", background: "#fff", border: "1px solid var(--border-color)", borderRadius: 12, overflow: "hidden" }}>
               <input
                 type="text"
                 placeholder="Find my feeling"
@@ -100,8 +100,9 @@ export default function Header() {
                 onFocus={() => q.trim().length >= 2 && suggestions.length > 0 && setShowSuggestions(true)}
                 minLength={2}
                 autoComplete="off"
+                style={{ flex: 1, padding: "14px 16px", border: "none", outline: "none", fontSize: 15, background: "transparent", width: "100%", minWidth: 0 }}
               />
-              <button type="submit" aria-label="Search" style={{ background: "none", border: "none", cursor: "pointer", padding: 0 }}>
+              <button type="submit" aria-label="Search" style={{ background: "var(--primary-yellow)", color: "#fff", border: "none", cursor: "pointer", padding: "0 20px", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16 }}>
                 <i className="fas fa-search"></i>
               </button>
             </form>
