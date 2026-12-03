@@ -90,7 +90,7 @@ export default function Header() {
             <img src="/Prime-Desert-Logo.png" alt="Prime Desert Safari" className="brand-logo" />
           </Link>
 
-          <div ref={searchRef} className="search-wrapper" style={{ position: "relative", flex: 1, maxWidth: 500 }}>
+          <div ref={searchRef} className="search-wrapper" style={{ position: "relative", flex: 1, maxWidth: 700 }}>
             <form className="search-bar" onSubmit={onSubmit} role="search">
               <input
                 type="text"
