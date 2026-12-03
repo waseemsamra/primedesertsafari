@@ -49,6 +49,7 @@ body {
         body {
             color: var(--text-dark);
             background-color: #ffffff;
+            overflow-x: hidden;
         }
 
         a { text-decoration: none; color: inherit; }
@@ -183,6 +184,7 @@ body {
         .hero-section {
             margin-bottom: 0;
             padding: 0;
+            overflow: hidden;
         }
         .hero {
             position: relative;
