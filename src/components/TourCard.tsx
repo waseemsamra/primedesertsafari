@@ -33,7 +33,8 @@ export default function TourCard({ tour }: { tour: TourCardTour }) {
           <Image
             src={img}
             alt={tour.title || "Tour"}
-            fill
+            width={400}
+            height={300}
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
             className="tour-card-img"
             style={{ objectFit: "cover", transition: "transform 0.3s ease" }}

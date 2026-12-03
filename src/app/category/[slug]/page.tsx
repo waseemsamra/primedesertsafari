@@ -119,10 +119,11 @@ export default async function CategoryPage({
         <Image
           src={hero}
           alt={title}
-          fill
+          width={1300}
+          height={420}
           priority
           sizes="(max-width: 768px) 100vw, 1300px"
-          style={{ objectFit: heroFit, width: "100%", height: heroFit === "cover" ? "100%" : "auto", objectPosition: "center", display: "block" }}
+          style={{ objectFit: heroFit, width: "100%", height: heroFit === "cover" ? "auto" : "auto", objectPosition: "center", display: "block", borderRadius: 20 }}
         />
         <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", gap: 6, color: "#fff", padding: 20, textAlign: "center" }}>
           <h1 style={{ fontSize: 36, fontWeight: 700, margin: 0, textShadow: "0 2px 8px rgba(0,0,0,0.3)" }}>{title}</h1>

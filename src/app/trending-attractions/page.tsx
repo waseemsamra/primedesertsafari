@@ -37,10 +37,11 @@ export default async function TrendingAttractionsPage() {
         <Image
           src={heroImage}
           alt="Trending Attractions Dubai"
-          fill
+          width={1300}
+          height={340}
           priority
           sizes="(max-width: 768px) 100vw, 1300px"
-          style={{ objectFit: "cover", width: "100%", height: "100%", objectPosition: "center", display: "block" }}
+          style={{ objectFit: "cover", width: "100%", height: "auto", objectPosition: "center", display: "block", borderRadius: 20 }}
         />
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(0,0,0,0.35), rgba(0,0,0,0.1))" }} />
         <div style={{ position: "absolute", bottom: 24, left: 24, right: 24, color: "#fff" }}>

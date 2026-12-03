@@ -63,7 +63,8 @@ export default function PrimeMomentsGallery() {
             <Image
               src={it.image_url}
               alt={it.alt_text || `Moment ${i + 1}`}
-              fill
+              width={400}
+              height={300}
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
               style={{ objectFit: "cover" }}
               loading="lazy"

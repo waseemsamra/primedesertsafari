@@ -50,7 +50,8 @@ export default function OurExperiences() {
                   <Image
                     src={it.image_url}
                     alt={name}
-                    fill
+                    width={120}
+                    height={120}
                     sizes="120px"
                     style={{ objectFit: "cover" }}
                     loading="lazy"

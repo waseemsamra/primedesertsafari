@@ -53,7 +53,8 @@ export default function MomentsGallery({ title = "Top Desert Safari Experiences 
               <Image
                 src={it.image}
                 alt={it.title}
-                fill
+                width={400}
+                height={300}
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
                 className="w-full h-auto object-cover"
                 style={{ objectFit: "cover" }}

@@ -57,10 +57,11 @@ export default async function ToursPage() {
         <Image
           src={heroImage}
           alt="All Tours"
-          fill
+          width={1200}
+          height={320}
           priority
           sizes="(max-width: 768px) 100vw, 1200px"
-          style={{ objectFit: "cover" }}
+          style={{ objectFit: "cover", width: "100%", height: "auto", borderRadius: 20 }}
         />
         <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", gap: 6, color: "#fff", padding: 20, textAlign: "center" }}>
           <h1 style={{ fontSize: 36, fontWeight: 700, margin: 0 }}>All Tours</h1>

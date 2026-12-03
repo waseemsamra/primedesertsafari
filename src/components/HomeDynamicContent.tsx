@@ -28,7 +28,8 @@ function LazyComponent({ children, threshold = 0.1 }: { children: React.ReactNod
     return () => observer.disconnect();
   }, [threshold]);
 
-  return <div ref={ref}>{visible && children}</div>;
+  // Reserve space to prevent CLS
+  return <div ref={ref} style={{ minHeight: 200 }}>{visible && children}</div>;
 }
 
 export default function HomeDynamicContent() {

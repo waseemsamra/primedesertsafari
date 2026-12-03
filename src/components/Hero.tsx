@@ -40,10 +40,11 @@ export default async function Hero() {
           <Image
             src={s.img}
             alt={s.title || "Hero slide"}
-            fill
+            width={1200}
+            height={400}
             priority
             sizes="(max-width: 768px) 100vw, 1200px"
-            style={{ objectFit: "cover", width: "100%", height: "100%" }}
+            style={{ objectFit: "cover", width: "100%", height: "auto", borderRadius: 20 }}
           />
         </div>
         <div className="hero-content">

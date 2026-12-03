@@ -178,10 +178,11 @@ export default function TourDetailClient({
               <Image
                 src={mainImg || imgs[0]}
                 alt={tour.title || "Tour"}
-                fill
+                width={1200}
+                height={675}
                 priority
                 sizes="(max-width: 768px) 100vw, 1200px"
-                style={{ objectFit: "cover", width: "100%", height: "100%" }}
+                style={{ objectFit: "cover", width: "100%", height: "auto" }}
               />
             </div>
           </div>
@@ -192,7 +193,8 @@ export default function TourDetailClient({
                   <Image
                     src={src}
                     alt={`${tour.title || "Tour"} ${i + 1}`}
-                    fill
+                    width={200}
+                    height={150}
                     sizes="(max-width: 768px) 100vw, 200px"
                     style={{ objectFit: "cover" }}
                     loading="lazy"
@@ -207,7 +209,8 @@ export default function TourDetailClient({
                 <Image
                   src={src}
                   alt={`${tour.title || "Tour"} ${i + 2}`}
-                  fill
+                  width={400}
+                  height={300}
                   sizes="(max-width: 768px) 100vw, 400px"
                   style={{ objectFit: "cover" }}
                   loading="lazy"
@@ -367,7 +370,8 @@ export default function TourDetailClient({
                       <Image
                         src={r.image_url || placeholder}
                         alt={r.title || "Tour"}
-                        fill
+                        width={400}
+                        height={300}
                         sizes="(max-width: 768px) 100vw, 400px"
                         style={{ objectFit: "cover" }}
                         loading="lazy"
