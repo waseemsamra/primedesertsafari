@@ -12,7 +12,7 @@ type Category = { id: number; name: string };
 type Location = { id: number; name: string };
 type ItineraryStep = { title: string; description: string; duration: string };
 type FeatureItem = { icon: string; label: string };
-type GalleryItem = { url: string; cover?: boolean };
+type GalleryItem = { id: string; url: string; cover?: boolean };
 
 const slugify = (s: string) =>
   s.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
@@ -144,7 +144,7 @@ function AddTourInner() {
   const [seoFocusKeyword, setSeoFocusKeyword] = useState('');
 
   // Gallery with cover support
-  const [gallery, setGallery] = useState<GalleryItem[]>([{ url: '' }]);
+  const [gallery, setGallery] = useState<GalleryItem[]>([{ id: 'initial', url: '' }]);
 
   const [features, setFeatures] = useState<FeatureItem[]>(defaultFeatures);
   const [newFeature, setNewFeature] = useState('');
@@ -220,7 +220,7 @@ function AddTourInner() {
       setPriceNote(data.price_note || 'Price varies by vehicle, group size and other selections');
       const g = asArray<string>(data.gallery);
       const urls = g.length ? g : (data.image_url ? [data.image_url] : []);
-      setGallery(urls.length ? urls.map((url, i) => ({ url, cover: i === 0 })) : [{ url: '' }]);
+      setGallery(urls.length ? urls.map((url, i) => ({ id: `db-${i}`, url, cover: i === 0 })) : [{ id: 'initial', url: '' }]);
       const f = asArray<FeatureItem>(data.features);
       setFeatures(f.length ? f.map((x) => ({ icon: x.icon || 'fas fa-check-circle', label: x.label || '' })) : defaultFeatures);
       const it = asArray<ItineraryStep>(data.itinerary);
@@ -247,21 +247,21 @@ function AddTourInner() {
 
   useEffect(() => { if (!slugTouched) setSlug(slugify(title)); }, [title, slugTouched]);
 
-  const setCover = (idx: number) => {
-    setGallery((g) => g.map((item, i) => ({ ...item, cover: i === idx })));
+  const setCover = (id: string) => {
+    setGallery((g) => g.map((item) => ({ ...item, cover: item.id === id })));
   };
-  const updateGalleryUrl = (idx: number, url: string) => {
-    setGallery((g) => g.map((item, i) => (i === idx ? { ...item, url } : item)));
+  const updateGalleryUrl = (id: string, url: string) => {
+    setGallery((g) => g.map((item) => (item.id === id ? { ...item, url } : item)));
   };
-  const removeGalleryItem = (idx: number) => {
+  const removeGalleryItem = (id: string) => {
     setGallery((g) => {
-      const next = g.filter((_, i) => i !== idx);
-      if (!next.length) return [{ url: '', cover: true }];
+      const next = g.filter((item) => item.id !== id);
+      if (!next.length) return [{ id: 'initial', url: '', cover: true }];
       if (!next.some((x) => x.cover)) next[0].cover = true;
       return next;
     });
   };
-  const addGalleryItem = () => setGallery((g) => [...g, { url: '' }]);
+  const addGalleryItem = () => setGallery((g) => [...g, { id: `manual-${Date.now()}-${Math.random().toString(36).slice(2)}`, url: '' }]);
 
   const onFilesSelected = async (files: FileList | null) => {
     if (!files || !files.length) return;
@@ -278,7 +278,7 @@ function AddTourInner() {
       }
       setGallery((g) => {
         const base = g.length === 1 && !g[0].url ? [] : g;
-        const next = [...base, ...uploaded];
+        const next = [...base, ...uploaded.map(u => ({ ...u, id: `upload-${Date.now()}-${Math.random().toString(36).slice(2)}` }))];
         if (!next.some((x) => x.cover) && next.length) next[0].cover = true;
         return next;
       });
@@ -759,16 +759,16 @@ function AddTourInner() {
                   </div>
                 </div>
                 <div style={{ display: 'grid', gap: 12 }}>
-                  {gallery.map((item, i) => (
-                    <div key={i} style={{ display: 'grid', gridTemplateColumns: '120px 1fr auto auto', gap: 10, alignItems: 'center', background: '#fafafa', border: '1px solid var(--border)', borderRadius: 10, padding: 10 }}>
+                  {gallery.map((item) => (
+                    <div key={item.id} style={{ display: 'grid', gridTemplateColumns: '120px 1fr auto auto', gap: 10, alignItems: 'center', background: '#fafafa', border: '1px solid var(--border)', borderRadius: 10, padding: 10 }}>
                       <div style={{ width: 120, height: 72, borderRadius: 8, overflow: 'hidden', background: '#e2e8f0', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         {item.url ? <img src={item.url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <i className="fas fa-image" style={{ color: '#94a3b8' }}></i>}
                       </div>
-                      <input type="text" value={item.url} onChange={(e) => updateGalleryUrl(i, e.target.value)} placeholder="Paste image URL (https://...) or upload from device above" style={{ width: '100%', padding: 10, border: '1px solid var(--border)', borderRadius: 8 }} />
+                      <input type="text" value={item.url} onChange={(e) => updateGalleryUrl(item.id, e.target.value)} placeholder="Paste image URL (https://...) or upload from device above" style={{ width: '100%', padding: 10, border: '1px solid var(--border)', borderRadius: 8 }} />
                       <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13, whiteSpace: 'nowrap' }}>
-                        <input type="radio" name="cover" checked={!!item.cover} onChange={() => setCover(i)} /> Cover
+                        <input type="radio" name="cover" checked={!!item.cover} onChange={() => setCover(item.id)} /> Cover
                       </label>
-                      <button type="button" className="btn-remove" onClick={() => removeGalleryItem(i)} title="Remove"><i className="fas fa-trash"></i></button>
+                      <button type="button" className="btn-remove" onClick={() => removeGalleryItem(item.id)} title="Remove"><i className="fas fa-trash"></i></button>
                     </div>
                   ))}
                 </div>
