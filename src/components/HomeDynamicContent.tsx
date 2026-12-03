@@ -42,8 +42,8 @@ export default function HomeDynamicContent() {
         </p>
       </section>
       
-      {/* First slider loads immediately (above fold) */}
-      <ToursSlider title="Best Desert Safari Dubai Tours" location="Dubai" category="desert" viewAllHref="/category/desert-adventures?location=Dubai" />
+      {/* First slider loads immediately (above fold) - limit 4 for performance */}
+      <ToursSlider title="Best Desert Safari Dubai Tours" location="Dubai" category="desert" viewAllHref="/category/desert-adventures?location=Dubai" limit={4} />
       
       {/* Everything else lazy loads when scrolled into view */}
       <LazyComponent>
