@@ -102,7 +102,7 @@ export default async function CategoryPage({
   return (
     <main>
       <section
-        className="container"
+        className="container category-hero"
         style={{
           position: "relative",
           overflow: "hidden",
@@ -125,9 +125,9 @@ export default async function CategoryPage({
           sizes="(max-width: 768px) 100vw, 1300px"
           style={{ objectFit: heroFit, width: "100%", height: heroFit === "cover" ? "auto" : "auto", objectPosition: "center", display: "block", borderRadius: 20 }}
         />
-        <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", gap: 6, color: "#fff", padding: 20, textAlign: "center" }}>
-          <h1 style={{ fontSize: 36, fontWeight: 700, margin: 0, textShadow: "0 2px 8px rgba(0,0,0,0.3)" }}>{title}</h1>
-          <p style={{ margin: 0, opacity: 0.95, textShadow: "0 1px 4px rgba(0,0,0,0.3)" }}>{filtered.length} tours available</p>
+        <div className="category-hero-content">
+          <h1>{title}</h1>
+          <p>{filtered.length} tours available</p>
         </div>
       </section>
       <div className="container" style={{ padding: "40px 20px" }}>

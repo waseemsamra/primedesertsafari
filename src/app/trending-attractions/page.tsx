@@ -33,7 +33,7 @@ export default async function TrendingAttractionsPage() {
 
   return (
     <main>
-      <section className="container" style={{ position: "relative", overflow: "hidden", borderRadius: 20, marginTop: 20, background: "#fff", height: 340, display: "flex", alignItems: "center", justifyContent: "center" }}>
+      <section className="container trending-hero">
         <Image
           src={heroImage}
           alt="Trending Attractions Dubai"
@@ -43,10 +43,10 @@ export default async function TrendingAttractionsPage() {
           sizes="(max-width: 768px) 100vw, 1300px"
           style={{ objectFit: "cover", width: "100%", height: "auto", objectPosition: "center", display: "block", borderRadius: 20 }}
         />
-        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(0,0,0,0.35), rgba(0,0,0,0.1))" }} />
-        <div style={{ position: "absolute", bottom: 24, left: 24, right: 24, color: "#fff" }}>
-          <h1 style={{ fontSize: 32, fontWeight: 800, margin: 0, textShadow: "0 2px 8px rgba(0,0,0,0.4)" }}>Trending Attractions</h1>
-          <p style={{ margin: 6, fontSize: 16, opacity: 0.95, textShadow: "0 1px 4px rgba(0,0,0,0.4)" }}>Most booked experiences across Dubai, Abu Dhabi & Ras Al Khaimah</p>
+        <div className="trending-hero-overlay" />
+        <div className="trending-hero-content">
+          <h1>Trending Attractions</h1>
+          <p>Most booked experiences across Dubai, Abu Dhabi & Ras Al Khaimah</p>
         </div>
       </section>
 

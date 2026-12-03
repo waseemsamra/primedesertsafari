@@ -53,7 +53,7 @@ export default async function ToursPage() {
 
   return (
     <main>
-      <section className="container" style={{ position: "relative", height: 320, overflow: "hidden", borderRadius: 20, marginTop: 20, background: "#fff", marginBottom: 20 }}>
+      <section className="container tours-hero">
         <Image
           src={heroImage}
           alt="All Tours"
@@ -63,9 +63,9 @@ export default async function ToursPage() {
           sizes="(max-width: 768px) 100vw, 1200px"
           style={{ objectFit: "cover", width: "100%", height: "auto", borderRadius: 20 }}
         />
-        <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", gap: 6, color: "#fff", padding: 20, textAlign: "center" }}>
-          <h1 style={{ fontSize: 36, fontWeight: 700, margin: 0 }}>All Tours</h1>
-          <p style={{ margin: 0, opacity: 0.95 }}>Find the perfect desert safari and experience across the UAE.</p>
+        <div className="tours-hero-content">
+          <h1>All Tours</h1>
+          <p>Find the perfect desert safari and experience across the UAE.</p>
         </div>
       </section>
 
