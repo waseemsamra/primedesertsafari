@@ -49,8 +49,36 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={poppins.variable}>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <script
+          id="removechild-guard"
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function(){
+                if (window.__pdsRemoveChildGuard) return;
+                window.__pdsRemoveChildGuard = true;
+                var _removeChild = Node.prototype.removeChild;
+                Node.prototype.removeChild = function(child){
+                  try { return _removeChild.call(this, child); }
+                  catch (e) {
+                    if (e && e.name === 'NotFoundError') { return child; }
+                    throw e;
+                  }
+                };
+                var _replaceChild = Node.prototype.replaceChild;
+                Node.prototype.replaceChild = function(newChild, oldChild){
+                  try { return _replaceChild.call(this, newChild, oldChild); }
+                  catch (e) {
+                    if (e && e.name === 'NotFoundError') { return oldChild; }
+                    throw e;
+                  }
+                };
+              })();
+            `,
+          }}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
       </head>
       <body className={poppins.className}>
         <ImageProtection />

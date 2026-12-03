@@ -279,7 +279,6 @@ const stepBtn: CSSProperties = { width: 30, height: 30, borderRadius: 7, border:
 export default function BookingPage() {
   return (
     <>
-      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
       <Suspense fallback={<div style={{ padding: 60, textAlign: 'center' }}>Loading...</div>}>
         <BookingInner />
       </Suspense>

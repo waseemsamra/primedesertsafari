@@ -82,7 +82,10 @@
 .tour-detail-page .arrow-btn { width: 35px; height: 35px; border-radius: 50%; border: 0; background: #2563eb; color: #fff; display: inline-flex; justify-content: center; align-items: center; cursor: pointer; }
 .tour-detail-page .arrow-btn i { color: #fff; }
 .tour-detail-page .card-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 40px; }
-.tour-detail-page .card { border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; background: #fff; }
+.tour-detail-page .card { border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; background: #fff; position: relative; }
+.tour-detail-page .card-stretch { text-decoration: none; color: inherit; }
+.tour-detail-page .card-stretch::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.tour-detail-page .card .btn-book { position: relative; z-index: 2; }
 .tour-detail-page .card-img { height: 180px; position: relative; }
 .tour-detail-page .card-img img { width: 100%; height: 100%; object-fit: cover; }
 .tour-detail-page .badge-tag { position: absolute; top: 10px; left: 10px; padding: 4px 10px; border-radius: 20px; font-size: 11px; color: #fff; font-weight: 600; background: var(--green); }

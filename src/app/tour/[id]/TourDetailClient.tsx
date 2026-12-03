@@ -162,8 +162,6 @@ export default function TourDetailClient({
 
   return (
     <div className="tour-detail-page">
-      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-      <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
       <div className="container">
         <div className="breadcrumbs">
           <Link href="/">Home</Link> {" > "}
@@ -376,7 +374,7 @@ export default function TourDetailClient({
             </div>
             <div className="card-grid">
               {related.map((r) => (
-                <Link href={tourHref(r)} className="card" key={r.id}>
+                <div className="card" key={r.id}>
                   <div className="card-img">
                     <div style={{ position: "relative", width: "100%", aspectRatio: "4/3", borderRadius: "12px 12px 0 0", overflow: "hidden" }}>
                       <Image
@@ -392,18 +390,20 @@ export default function TourDetailClient({
                     </div>
                   </div>
                   <div className="card-body">
-                    <div className="card-category">{r.category || "Tour"}</div>
-                    <div className="card-title">{r.title || "Tour"}</div>
-                    <div className="features-tags">
-                      {r.duration && <span className="feature-tag"><i className="fas fa-clock"></i> {r.duration}</span>}
-                      {r.rating && <span className="feature-tag"><i className="fas fa-star" style={{ color: "gold" }}></i> {r.rating}</span>}
-                    </div>
+                    <Link href={tourHref(r)} className="card-stretch">
+                      <div className="card-category">{r.category || "Tour"}</div>
+                      <div className="card-title">{r.title || "Tour"}</div>
+                      <div className="features-tags">
+                        {r.duration && <span className="feature-tag"><i className="fas fa-clock"></i> {r.duration}</span>}
+                        {r.rating && <span className="feature-tag"><i className="fas fa-star" style={{ color: "gold" }}></i> {r.rating}</span>}
+                      </div>
+                    </Link>
                     <div className="price-row">
                       <div className="price"><span>From</span> {r.price != null ? `AED ${Number(r.price).toLocaleString()}` : "—"}</div>
-                      <button className="btn-book" onClick={(e) => { e.stopPropagation(); window.location.href = tourHref(r); }}>Book now</button>
+                      <Link href={tourHref(r)} className="btn-book" style={{ textDecoration: "none", display: "inline-block" }}>Book now</Link>
                     </div>
                   </div>
-                </Link>
+                </div>
               ))}
             </div>
           </>
