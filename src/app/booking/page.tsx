@@ -9,6 +9,7 @@ import Image from "next/image";
 type Tour = {
   title: string | null;
   image_url: string | null;
+  gallery: string[] | null;
   location: string | null;
   duration: string | null;
   price: number | null;
@@ -48,22 +49,22 @@ function BookingInner() {
 
   useEffect(() => {
     if (!tourId) return;
-    (async () => {
-      const { data } = await supabase
-        .from('tours')
-        .select('title,image_url,location,duration,price,package_options,vehicle_options,short_description')
-        .eq('id', tourId)
-        .single();
-      if (data) {
-        const t = data as Tour;
-        setTour(t);
-        setForm((f) => ({
-          ...f,
-          package_option: f.package_option || (t.package_options?.[0] ?? ''),
-          vehicle_option: f.vehicle_option || (t.vehicle_options?.[0] ?? ''),
-        }));
-      }
-    })();
+      (async () => {
+        const { data } = await supabase
+          .from('tours')
+          .select('title,image_url,gallery,location,duration,price,package_options,vehicle_options,short_description')
+          .eq('id', tourId)
+          .single();
+        if (data) {
+          const t = data as Tour;
+          setTour(t);
+          setForm((f) => ({
+            ...f,
+            package_option: f.package_option || (t.package_options?.[0] ?? ''),
+            vehicle_option: f.vehicle_option || (t.vehicle_options?.[0] ?? ''),
+          }));
+        }
+      })();
   }, [tourId]);
 
   const title = tour?.title || titleParam || 'Tour';
@@ -230,10 +231,10 @@ function BookingInner() {
         {/* Right: summary */}
         <aside className="bk-summary" style={{ position: 'sticky', top: 20, background: '#fff', border: '1px solid var(--border-color)', borderRadius: 16, overflow: 'hidden', boxShadow: '0 10px 30px rgba(0,0,0,0.04)' }}>
           <div style={{ position: 'relative', width: '100%', height: 200, background: '#f1f5f9' }}>
-            {tour?.image_url
+            {tour?.image_url || tour?.gallery?.[0]
               ? <div style={{ position: "relative", width: "100%", height: "100%" }}>
                   <Image
-                    src={tour.image_url}
+                    src={tour.image_url || tour.gallery![0]}
                     alt={title}
                     width={600}
                     height={200}
