@@ -95,6 +95,23 @@ export default async function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            name: "Prime Desert Safari",
+            url: "https://www.primedesertsafari.com",
+            description: "Book desert safari Dubai, Abu Dhabi and Ras Al Khaimah tours — morning and evening desert safari, private and luxury desert safari camps, dune buggy and quad bike adventures.",
+            potentialAction: {
+              "@type": "SearchAction",
+              target: "https://www.primedesertsafari.com/search?q={search_term_string}",
+              "query-input": "required name=search_term_string",
+            },
+          }),
+        }}
+      />
       <style dangerouslySetInnerHTML={{ __html: inlineStyle }} />
       {slide ? (
         <PageHero
@@ -111,8 +128,11 @@ export default async function Home() {
       <div dangerouslySetInnerHTML={{ __html: processedMain }} />
       <section className="container" style={{ padding: "8px 0 56px" }} aria-label="Desert safari tours and experiences">
         <h2 style={{ fontSize: "1.25rem", fontWeight: 700, margin: "0 0 10px", color: "#1e293b" }}>Desert Safari Tours &amp; Experiences</h2>
-        <p style={{ margin: "0 0 18px", color: "#475569", lineHeight: 1.6, fontSize: "15px" }}>
+        <p style={{ margin: "0 0 12px", color: "#475569", lineHeight: 1.6, fontSize: "15px" }}>
           Explore the full range of desert safari tours across the UAE — morning desert safari, evening desert safari, private desert safari camps, dune buggy and quad bike desert safari adventures in Dubai, Abu Dhabi and Ras Al Khaimah, with hotel pickup, BBQ dinner and live entertainment.
+        </p>
+        <p style={{ margin: "0 0 18px", color: "#475569", lineHeight: 1.6, fontSize: "15px" }}>
+          Every desert safari Dubai package is designed for comfort and value, with return hotel pickup from anywhere in the city, dune bashing in a 4x4, camel rides, sandboarding and a BBQ dinner under the stars. Choose a morning desert safari for cooler weather and sunrise views, an evening desert safari for sunset and live shows, or a private and luxury desert safari for a more exclusive experience. Compare inclusions, prices and cancellation policies before you book, and get instant confirmation with free cancellation on most tours.
         </p>
 
         <h3 style={{ fontSize: "1rem", fontWeight: 700, margin: "0 0 8px", color: "#1e293b" }}>Desert Safari Dubai</h3>
