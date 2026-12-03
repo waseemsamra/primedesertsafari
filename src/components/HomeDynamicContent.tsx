@@ -47,8 +47,8 @@ export default function HomeDynamicContent() {
         <MomentsGallery title="Top Desert Safari Experiences in UAE" />
       </LazyComponent>
 
-      {/* First slider loads immediately (above fold) - limit 4 for performance */}
-      <ToursSlider title="Best Desert Safari Dubai Tours" location="Dubai" category="desert" viewAllHref="/category/desert-adventures?location=Dubai" limit={4} />
+      {/* First slider loads immediately (above fold) - limit 10, desktop shows 4 at a time */}
+      <ToursSlider title="Best Desert Safari Dubai Tours" location="Dubai" category="desert" viewAllHref="/category/desert-adventures?location=Dubai" limit={10} />
       
       {/* Everything else lazy loads when scrolled into view */}
       <LazyComponent>
