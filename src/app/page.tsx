@@ -111,14 +111,36 @@ export default async function Home() {
       <div dangerouslySetInnerHTML={{ __html: processedMain }} />
       <section className="container" style={{ padding: "8px 0 56px" }} aria-label="Desert safari tours and experiences">
         <h2 style={{ fontSize: "1.25rem", fontWeight: 700, margin: "0 0 10px", color: "#1e293b" }}>Desert Safari Tours &amp; Experiences</h2>
-        <p style={{ margin: "0 0 14px", color: "#475569", lineHeight: 1.6, fontSize: "15px" }}>
+        <p style={{ margin: "0 0 18px", color: "#475569", lineHeight: 1.6, fontSize: "15px" }}>
           Explore the full range of desert safari tours across the UAE — morning desert safari, evening desert safari, private desert safari camps, dune buggy and quad bike desert safari adventures in Dubai, Abu Dhabi and Ras Al Khaimah, with hotel pickup, BBQ dinner and live entertainment.
         </p>
-        <ul style={{ display: "flex", flexWrap: "wrap", gap: "10px 18px", listStyle: "none", padding: 0, margin: 0, fontSize: "15px", lineHeight: 1.8 }}>
-          <li><Link href="/category/desert-adventures">Desert safari Dubai tours</Link></li>
-          <li><Link href="/category/desert-adventures?location=Dubai">Evening desert safari Dubai</Link></li>
-          <li><Link href="/category/desert-adventures?location=Abu%20Dhabi">Desert safari Abu Dhabi</Link></li>
+
+        <h3 style={{ fontSize: "1rem", fontWeight: 700, margin: "0 0 8px", color: "#1e293b" }}>Desert Safari Dubai</h3>
+        <ul style={{ display: "flex", flexWrap: "wrap", gap: "8px 18px", listStyle: "none", padding: 0, margin: "0 0 18px", fontSize: "15px", lineHeight: 1.8 }}>
+          <li><Link href="/category/desert-adventures?location=Dubai">Morning desert safari Dubai</Link></li>
+          <li><Link href="/category/desert-adventures?location=Dubai">Evening desert safari Dubai price</Link></li>
+          <li><Link href="/category/desert-adventures?location=Dubai">Private desert safari Dubai</Link></li>
+          <li><Link href="/category/desert-adventures?location=Dubai">Luxury desert safari Dubai</Link></li>
+          <li><Link href="/category/desert-adventures?location=Dubai">Overnight desert safari Dubai</Link></li>
+          <li><Link href="/category/desert-adventures?location=Dubai">Dune buggy desert safari Dubai</Link></li>
+          <li><Link href="/category/desert-adventures?location=Dubai">Quad bike desert safari Dubai</Link></li>
+          <li><Link href="/category/desert-adventures?location=Dubai">Desert safari Dubai with BBQ dinner</Link></li>
+          <li><Link href="/category/desert-adventures?location=Dubai">Cheap desert safari Dubai</Link></li>
+        </ul>
+
+        <h3 style={{ fontSize: "1rem", fontWeight: 700, margin: "0 0 8px", color: "#1e293b" }}>Desert Safari Abu Dhabi</h3>
+        <ul style={{ display: "flex", flexWrap: "wrap", gap: "8px 18px", listStyle: "none", padding: 0, margin: "0 0 18px", fontSize: "15px", lineHeight: 1.8 }}>
+          <li><Link href="/category/desert-adventures?location=Abu%20Dhabi">Desert safari Abu Dhabi price</Link></li>
+          <li><Link href="/category/desert-adventures?location=Abu%20Dhabi">Evening desert safari Abu Dhabi</Link></li>
+        </ul>
+
+        <h3 style={{ fontSize: "1rem", fontWeight: 700, margin: "0 0 8px", color: "#1e293b" }}>Desert Safari Ras Al Khaimah</h3>
+        <ul style={{ display: "flex", flexWrap: "wrap", gap: "8px 18px", listStyle: "none", padding: 0, margin: "0 0 18px", fontSize: "15px", lineHeight: 1.8 }}>
           <li><Link href="/category/desert-adventures?location=Ras%20Al%20Khaimah">Desert safari Ras Al Khaimah</Link></li>
+          <li><Link href="/category/desert-adventures?location=Ras%20Al%20Khaimah">Morning desert safari Ras Al Khaimah</Link></li>
+        </ul>
+
+        <ul style={{ display: "flex", flexWrap: "wrap", gap: "8px 18px", listStyle: "none", padding: 0, margin: 0, fontSize: "15px", lineHeight: 1.8 }}>
           <li><Link href="/tours">All desert safari tours</Link></li>
           <li><Link href="/trending-attractions">Trending desert safari experiences</Link></li>
         </ul>
