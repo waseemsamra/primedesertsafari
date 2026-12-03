@@ -756,3 +756,61 @@ img, picture, video, svg {
 @media (min-width: 769px) and (max-width: 1024px) {
   .tours-grid, .tours-cards-grid, .category-cards-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 16px !important; }
 }
+
+/* New search bar styles */
+.new-search-bar {
+  flex: 1 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  position: relative !important;
+  background: #fff !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: center !important;
+}
+.new-search-bar input {
+  flex: 1 !important;
+  padding: 14px 16px !important;
+  border: none !important;
+  outline: none !important;
+  font-size: 15px !important;
+  background: transparent !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  border-radius: 0 !important;
+}
+.new-search-bar button {
+  background: transparent !important;
+  color: var(--text-light) !important;
+  border: none !important;
+  cursor: pointer !important;
+  padding: 0 16px !important;
+  height: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 16px !important;
+}
+.new-search-bar button:hover {
+  color: var(--primary-yellow) !important;
+}
+
+@media (max-width: 768px) {
+  .new-search-bar {
+    order: 3 !important;
+    width: 100% !important;
+    margin: 15px 0 0 !important;
+    max-width: 100% !important;
+    border-radius: 10px !important;
+  }
+  .new-search-bar input {
+    padding: 12px 14px !important;
+    font-size: 16px !important; /* prevents zoom on iOS */
+  }
+  .new-search-bar button {
+    padding: 0 12px !important;
+  }
+}
