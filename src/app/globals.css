@@ -63,9 +63,14 @@ body {
             padding: 0 10% !important;
         }
 
-        /* Increase gap between sections */
+        /* Reduce gap between sections - responsive */
         section.container + section.container {
-            margin-top: 60px;
+            margin-top: 40px;
+        }
+        @media (max-width: 768px) {
+            section.container + section.container {
+                margin-top: 24px;
+            }
         }
 
         /* Navigation */

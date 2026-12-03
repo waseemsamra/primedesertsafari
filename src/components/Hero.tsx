@@ -34,7 +34,7 @@ export default async function Hero() {
 
   const s = slides[0];
   return (
-    <div className="container" style={{ marginBottom: 40 }}>
+      <div className="container" style={{ marginBottom: 20 }}>
       <section className="hero" style={{ position: "relative", minHeight: 400 }}>
         <div style={{ position: "relative", width: "100%", height: "100%", minHeight: 400, borderRadius: 20, overflow: "hidden" }}>
           <Image
