@@ -46,7 +46,7 @@ export default async function Hero() {
             style={{ objectFit: "cover", width: "100%", height: "100%", borderRadius: 20 }}
           />
         </div>
-        <div className="hero-content">
+        <div className="hero-content sr-only">
           {s.title ? <h1>{s.title}</h1> : null}
           {s.desc ? <p>{s.desc}</p> : null}
         </div>
