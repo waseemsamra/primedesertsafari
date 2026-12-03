@@ -113,7 +113,7 @@ export default async function CategoryPage({
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          marginBottom: 40,
+          marginBottom: 20,
         }}
       >
         <Image

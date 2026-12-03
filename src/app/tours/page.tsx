@@ -53,7 +53,7 @@ export default async function ToursPage() {
 
   return (
     <main>
-      <section className="container" style={{ position: "relative", height: 320, overflow: "hidden", borderRadius: 20, marginTop: 20, background: "#fff", marginBottom: 40 }}>
+      <section className="container" style={{ position: "relative", height: 320, overflow: "hidden", borderRadius: 20, marginTop: 20, background: "#fff", marginBottom: 20 }}>
         <Image
           src={heroImage}
           alt="All Tours"
