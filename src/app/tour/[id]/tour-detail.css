@@ -34,6 +34,13 @@
 .tour-detail-page .highlight-left i { color: var(--blue); }
 .tour-detail-page .highlight-right { font-size: 12px; color: var(--text-light); }
 .tour-detail-page .highlight-right strong { color: var(--primary-yellow); font-size: 22px; display: block; text-align: right; }
+.tour-detail-page .booking-cta { background: var(--primary-yellow); padding: 20px; margin: 30px 0; border-radius: 15px; }
+.tour-detail-page .cta-row { display: flex; gap: 15px; justify-content: center; align-items: center; }
+.tour-detail-page .cta-btn-book { flex: 1; background: #fff; color: var(--primary-yellow); border: none; padding: 15px 24px; border-radius: 8px; font-size: 16px; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; display: inline-block; }
+.tour-detail-page .cta-btn-book:hover { background: #f8fafc; }
+.tour-detail-page .cta-btn-whatsapp { flex: 1; background: #25d366; color: #fff; border: none; padding: 15px 24px; border-radius: 8px; font-size: 16px; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.tour-detail-page .cta-btn-whatsapp:hover { background: #1ebe57; }
+.tour-detail-page .cta-btn-whatsapp i { font-size: 18px; }
 .tour-detail-page .content-grid { display: grid; grid-template-columns: 1fr 380px; gap: 40px; padding-bottom: 40px; }
 .tour-detail-page .features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 30px; }
 .tour-detail-page .feature-item { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-dark); }

@@ -230,6 +230,15 @@ export default function TourDetailClient({
           </div>
         </div>
 
+        <div className="booking-cta">
+          <div className="cta-row">
+            <a href={bookingHref} className="cta-btn-book">Book Now</a>
+            <a href={`https://wa.me/971501332442?text=Hi, I want to book ${tour.title || "Tour"}`} className="cta-btn-whatsapp" target="_blank" rel="noreferrer">
+              <i className="fab fa-whatsapp"></i> Chat on WhatsApp
+            </a>
+          </div>
+        </div>
+
         <div className="content-grid">
           <div className="left-col">
             {features.length > 0 && (
