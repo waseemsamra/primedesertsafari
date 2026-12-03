@@ -1,7 +1,6 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Hero from "@/components/Hero";
 
 const ToursSlider = dynamic(() => import("@/components/ToursSlider"), { ssr: false, loading: () => <div className="container" style={{ marginTop: 40 }} /> });
 const MomentsGallery = dynamic(() => import("@/components/MomentsGallery"), { ssr: false, loading: () => <div className="container moments-gallery-section" style={{ marginTop: 40, minHeight: 160 }} /> });
@@ -12,7 +11,6 @@ const HomeFaq = dynamic(() => import("@/components/HomeFaq"), { ssr: false, load
 export default function HomeDynamicContent() {
   return (
     <>
-      <Hero />
       <section className="container" style={{ marginTop: 60 }}>
         <h1 style={{ fontSize: '1.5rem', fontWeight: 700, margin: '0 0 8px', color: '#1e293b' }}>Desert Safari Dubai & UAE Tours | Prime Desert Safari</h1>
         <p style={{ margin: 0, color: '#475569', lineHeight: 1.6, fontSize: '15px' }}>

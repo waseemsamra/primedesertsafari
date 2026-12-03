@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
+import Hero from "@/components/Hero";
 import HomeDynamicContent from "@/components/HomeDynamicContent";
 
 export const metadata: Metadata = {
@@ -72,6 +73,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <style dangerouslySetInnerHTML={{ __html: inlineStyle }} />
+      <Hero />
       <HomeDynamicContent />
       <div dangerouslySetInnerHTML={{ __html: processedMain }} />
     </>
