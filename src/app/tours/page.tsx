@@ -63,7 +63,7 @@ export default async function ToursPage() {
           sizes="(max-width: 768px) 100vw, 1200px"
           style={{ objectFit: "cover", width: "100%", height: "auto", borderRadius: 20 }}
         />
-        <div className="tours-hero-content">
+        <div className="tours-hero-content sr-only">
           <h1>All Tours</h1>
           <p>Find the perfect desert safari and experience across the UAE.</p>
         </div>

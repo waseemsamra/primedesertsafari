@@ -125,7 +125,7 @@ export default async function CategoryPage({
           sizes="(max-width: 768px) 100vw, 1300px"
           style={{ objectFit: heroFit, width: "100%", height: heroFit === "cover" ? "auto" : "auto", objectPosition: "center", display: "block", borderRadius: 20 }}
         />
-        <div className="category-hero-content">
+        <div className="category-hero-content sr-only">
           <h1>{title}</h1>
           <p>{filtered.length} tours available</p>
         </div>

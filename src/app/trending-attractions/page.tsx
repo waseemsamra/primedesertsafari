@@ -44,7 +44,7 @@ export default async function TrendingAttractionsPage() {
           style={{ objectFit: "cover", width: "100%", height: "auto", objectPosition: "center", display: "block", borderRadius: 20 }}
         />
         <div className="trending-hero-overlay" />
-        <div className="trending-hero-content">
+        <div className="trending-hero-content sr-only">
           <h1>Trending Attractions</h1>
           <p>Most booked experiences across Dubai, Abu Dhabi & Ras Al Khaimah</p>
         </div>
