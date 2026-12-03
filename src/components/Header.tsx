@@ -65,8 +65,9 @@ export default function Header() {
   };
 
   const selectSuggestion = (tour: any) => {
-    setQ(tour.title || "");
-    search(tour.title || "");
+    setShowSuggestions(false);
+    const slug = tour.slug || tour.id;
+    router.push(`/tour/${slug}`);
   };
 
   if (pathname?.startsWith("/admin")) return null;
