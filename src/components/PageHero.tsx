@@ -9,7 +9,7 @@ interface HeroProps {
 
 export default function PageHero({ src, alt }: HeroProps) {
   return (
-    <section style={{ position: "relative", width: "100%", overflow: "hidden", marginBottom: "32px" }}>
+    <section style={{ position: "relative", width: "100%", overflow: "hidden", marginBottom: "32px", minHeight: "500px" }}>
       <Image
         src={src}
         alt={alt}
@@ -41,6 +41,7 @@ export default function PageHero({ src, alt }: HeroProps) {
             }
             section[style*="marginBottom: 32px"] {
               margin-bottom: 24px;
+              min-height: 300px;
             }
           }
         `}</style>
