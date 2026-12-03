@@ -9,7 +9,11 @@ export default function SearchPage() {
     const params = new URLSearchParams(window.location.search);
     const query = params.get("q") ?? "";
     setQ(query);
-    supabase.from("tours").select("*").ilike("title", `%${query}%`).then(({ data }) => setTours(data ?? []));
+    supabase
+      .from("tours")
+      .select("*")
+      .or(`title.ilike.%${query}%,category.ilike.%${query}%,location.ilike.%${query}%,short_description.ilike.%${query}%`)
+      .then(({ data }) => setTours(data ?? []));
   }, []);
   return (
     <main style={{ padding: 40 }}>
