@@ -89,6 +89,9 @@ export default function AdminStyles() {
       .feature-item { background: #f1f5f9; padding: 8px 15px; border-radius: 20px; font-size: 13px; display: flex; align-items: center; gap: 8px; }
       .feature-item i { cursor: pointer; color: var(--gray); transition: 0.2s; }
       .feature-item i:hover { color: var(--danger); }
+      .feature-item .btn-remove-feature { background: #fee2e2; border: none; cursor: pointer; padding: 2px 6px; color: #ef4444; font-size: 12px; line-height: 1; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; min-width: 20px; min-height: 20px; }
+      .feature-item .btn-remove-feature:hover { background: #fecaca; }
+      .feature-item .btn-remove-feature i { color: #ef4444; }
       .add-feature-input { display: flex; gap: 10px; max-width: 400px; }
       .itinerary-builder { display: flex; flex-direction: column; gap: 15px; }
       .itinerary-row { display: flex; gap: 15px; align-items: flex-start; background: #fafafa; padding: 15px; border-radius: 10px; border: 1px solid var(--border); }
