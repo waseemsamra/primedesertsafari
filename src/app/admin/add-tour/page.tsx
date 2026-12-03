@@ -63,16 +63,22 @@ async function compressImage(file: File, maxWidth = 1600, quality = 0.85): Promi
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
 
 async function uploadToImageKit(file: File): Promise<string> {
+  console.log('[Client] uploadToImageKit called for:', file.name, 'size:', file.size);
   if (file.size > MAX_FILE_SIZE) {
+    console.error('[Client] File too large:', file.size);
     throw new Error(`File "${file.name}" is too large (${(file.size / 1024 / 1024).toFixed(1)}MB). Max 10MB.`);
   }
+  console.log('[Client] Compressing image...');
   const dataUrl = await compressImage(file);
+  console.log('[Client] Compressed, dataUrl length:', dataUrl.length);
   const res = await fetch('/api/upload', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ file: dataUrl, fileName: file.name }),
   });
+  console.log('[Client] API response status:', res.status);
   const json = await res.json();
+  console.log('[Client] API response:', json);
   if (!res.ok || !json.url) {
     throw new Error(json.error || `Upload failed (${res.status})`);
   }
@@ -259,12 +265,15 @@ function AddTourInner() {
 
   const onFilesSelected = async (files: FileList | null) => {
     if (!files || !files.length) return;
+    console.log('[Client] Files selected:', Array.from(files).map(f => ({ name: f.name, size: f.size, type: f.type })));
     setUploading(true);
     setMsg('');
     try {
       const uploaded: GalleryItem[] = [];
       for (const file of Array.from(files)) {
+        console.log('[Client] Uploading file:', file.name, 'size:', file.size);
         const url = await uploadToImageKit(file);
+        console.log('[Client] Upload success:', url);
         uploaded.push({ url });
       }
       setGallery((g) => {
@@ -274,6 +283,7 @@ function AddTourInner() {
         return next;
       });
     } catch (e: any) {
+      console.error('[Client] Upload error:', e);
       setMsg(`Error: ${e?.message || 'Upload failed'}`);
     } finally {
       setUploading(false);
