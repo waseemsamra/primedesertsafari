@@ -4,11 +4,11 @@ import dynamic from "next/dynamic";
 import { useEffect, useState, useRef } from "react";
 
 // Only load Hero immediately - everything else lazy loads on visibility
-const ToursSlider = dynamic(() => import("@/components/ToursSlider"), { ssr: false, loading: () => <div className="container" style={{ marginTop: 20 }} /> });
-const MomentsGallery = dynamic(() => import("@/components/MomentsGallery"), { ssr: false, loading: () => <div className="container moments-gallery-section" style={{ marginTop: 20, minHeight: 80 }} /> });
-const OurExperiences = dynamic(() => import("@/components/OurExperiences"), { ssr: false, loading: () => <div className="container" style={{ marginTop: 20 }} /> });
-const CityTours = dynamic(() => import("@/components/CityTours"), { ssr: false, loading: () => <div className="container" style={{ marginTop: 20 }} /> });
-const HomeFaq = dynamic(() => import("@/components/HomeFaq"), { ssr: false, loading: () => <div className="container" style={{ marginTop: 20 }} /> });
+const ToursSlider = dynamic(() => import("@/components/ToursSlider"), { ssr: false, loading: () => <div className="container" style={{ marginTop: 0 }} /> });
+const MomentsGallery = dynamic(() => import("@/components/MomentsGallery"), { ssr: false, loading: () => <div className="container moments-gallery-section" style={{ marginTop: 0, minHeight: 0 }} /> });
+const OurExperiences = dynamic(() => import("@/components/OurExperiences"), { ssr: false, loading: () => <div className="container" style={{ marginTop: 0 }} /> });
+const CityTours = dynamic(() => import("@/components/CityTours"), { ssr: false, loading: () => <div className="container" style={{ marginTop: 0 }} /> });
+const HomeFaq = dynamic(() => import("@/components/HomeFaq"), { ssr: false, loading: () => <div className="container" style={{ marginTop: 0 }} /> });
 
 function LazyComponent({ children, threshold = 0.1 }: { children: React.ReactNode; threshold?: number }) {
   const [visible, setVisible] = useState(false);
@@ -28,8 +28,8 @@ function LazyComponent({ children, threshold = 0.1 }: { children: React.ReactNod
     return () => observer.disconnect();
   }, [threshold]);
 
-  // Reserve space to prevent CLS - smaller on mobile
-  return <div ref={ref} style={{ minHeight: 100 }}>{visible && children}</div>;
+  // No reserved space - let content flow naturally
+  return <div ref={ref} style={{ minHeight: 0 }}>{visible && children}</div>;
 }
 
 export default function HomeDynamicContent() {
