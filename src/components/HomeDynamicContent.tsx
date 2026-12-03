@@ -1,12 +1,35 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useEffect, useState, useRef } from "react";
 
+// Only load Hero immediately - everything else lazy loads on visibility
 const ToursSlider = dynamic(() => import("@/components/ToursSlider"), { ssr: false, loading: () => <div className="container" style={{ marginTop: 40 }} /> });
 const MomentsGallery = dynamic(() => import("@/components/MomentsGallery"), { ssr: false, loading: () => <div className="container moments-gallery-section" style={{ marginTop: 40, minHeight: 160 }} /> });
 const OurExperiences = dynamic(() => import("@/components/OurExperiences"), { ssr: false, loading: () => <div className="container" style={{ marginTop: 40 }} /> });
 const CityTours = dynamic(() => import("@/components/CityTours"), { ssr: false, loading: () => <div className="container" style={{ marginTop: 40 }} /> });
 const HomeFaq = dynamic(() => import("@/components/HomeFaq"), { ssr: false, loading: () => <div className="container" style={{ marginTop: 40 }} /> });
+
+function LazyComponent({ children, threshold = 0.1 }: { children: React.ReactNode; threshold?: number }) {
+  const [visible, setVisible] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold, rootMargin: "100px" }
+    );
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, [threshold]);
+
+  return <div ref={ref}>{visible && children}</div>;
+}
 
 export default function HomeDynamicContent() {
   return (
@@ -17,12 +40,26 @@ export default function HomeDynamicContent() {
           Book the best desert safari Dubai, desert safari Abu Dhabi, and desert safari Ras Al Khaimah tours with Prime Desert Safari. Compare morning and evening desert safari, dune buggy rides, quad bike adventures, and private desert safari camps with clear inclusions, pricing, and hotel pickup. Free cancellation, best price guarantee, and instant confirmation.
         </p>
       </section>
-      <MomentsGallery title="Top Desert Safari Experiences in UAE" />
+      
+      {/* First slider loads immediately (above fold) */}
       <ToursSlider title="Best Desert Safari Dubai Tours" location="Dubai" category="desert" viewAllHref="/category/desert-adventures?location=Dubai" />
-      <ToursSlider title="Desert Safari Abu Dhabi Tours" location="Abu Dhabi" category="desert" viewAllHref="/category/desert-adventures?location=Abu%20Dhabi" />
-      <OurExperiences />
-      <CityTours />
-      <HomeFaq />
+      
+      {/* Everything else lazy loads when scrolled into view */}
+      <LazyComponent>
+        <MomentsGallery title="Top Desert Safari Experiences in UAE" />
+      </LazyComponent>
+      <LazyComponent>
+        <ToursSlider title="Desert Safari Abu Dhabi Tours" location="Abu Dhabi" category="desert" viewAllHref="/category/desert-adventures?location=Abu%20Dhabi" />
+      </LazyComponent>
+      <LazyComponent>
+        <OurExperiences />
+      </LazyComponent>
+      <LazyComponent>
+        <CityTours />
+      </LazyComponent>
+      <LazyComponent>
+        <HomeFaq />
+      </LazyComponent>
     </>
   );
 }

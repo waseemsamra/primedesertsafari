@@ -19,7 +19,7 @@ export default function ToursSlider({
   location = null,
   category = null,
   viewAllHref = "/tours",
-  limit = 12,
+  limit = 8,
 }: Props) {
   const [tours, setTours] = useState<Tour[]>([]);
   const [loading, setLoading] = useState(true);
