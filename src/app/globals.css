@@ -74,14 +74,29 @@ body {
             margin-right: 0 !important;
             padding: 0 10% !important;
         }
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 16px !important;
+            }
+        }
 
-        /* No gap between sections */
+        /* Gap between sections - 0 for hero to next, then consistent */
         section.container + section.container {
             margin-top: 0;
         }
         @media (max-width: 768px) {
             section.container + section.container {
                 margin-top: 0;
+            }
+        }
+
+        /* Ensure hero bottom margin respected */
+        section[style*="marginBottom: 32px"] + section.container {
+            margin-top: 32px;
+        }
+        @media (max-width: 768px) {
+            section[style*="marginBottom: 32px"] + section.container {
+                margin-top: 24px;
             }
         }
 
