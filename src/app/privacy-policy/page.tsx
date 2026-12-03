@@ -21,7 +21,7 @@ export default function PrivacyPolicyPage() {
   return (
     <main className="container" style={{ padding: "32px 0 56px" }}>
       <h1 style={{ marginBottom: 12 }}>Privacy Policy</h1>
-      <p style={{ color: "#475569", marginBottom: 24 }}>Last updated: {new Date().getUTCFullYear()}</p>
+      <p style={{ color: "#475569", marginBottom: 24 }}>Last updated: 2026</p>
 
       <p>Prime Desert Safari respects your privacy. This policy explains what information we may collect, how we use it, and the choices available to you when you visit our website, contact us, or request a tour booking.</p>
 

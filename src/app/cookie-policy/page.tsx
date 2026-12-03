@@ -21,7 +21,7 @@ export default function CookiePolicyPage() {
   return (
     <main className="container" style={{ padding: "32px 0 56px" }}>
       <h1 style={{ marginBottom: 12 }}>Cookie Policy</h1>
-      <p style={{ color: "#475569", marginBottom: 24 }}>Last updated: {new Date().getUTCFullYear()}</p>
+      <p style={{ color: "#475569", marginBottom: 24 }}>Last updated: 2026</p>
 
       <p>This Cookie Policy explains how Prime Desert Safari may use cookies and similar technologies when you visit our website.</p>
 

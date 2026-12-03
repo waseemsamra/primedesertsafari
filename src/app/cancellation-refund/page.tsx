@@ -21,7 +21,7 @@ export default function CancellationRefundPage() {
   return (
     <main className="container" style={{ padding: "32px 0 56px" }}>
       <h1 style={{ marginBottom: 12 }}>Cancellation &amp; Refund Policy</h1>
-      <p style={{ color: "#475569", marginBottom: 24 }}>Last updated: {new Date().getUTCFullYear()}</p>
+      <p style={{ color: "#475569", marginBottom: 24 }}>Last updated: 2026</p>
 
       <p>Cancellation, rescheduling, and refund eligibility depend on the specific tour, supplier terms, travel date, and when the request is made. The final terms confirmed at booking apply.</p>
 

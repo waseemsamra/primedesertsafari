@@ -21,7 +21,7 @@ export default function TermsPage() {
   return (
     <main className="container" style={{ padding: "32px 0 56px" }}>
       <h1 style={{ marginBottom: 12 }}>Terms and Conditions</h1>
-      <p style={{ color: "#475569", marginBottom: 24 }}>Last updated: {new Date().getUTCFullYear()}</p>
+      <p style={{ color: "#475569", marginBottom: 24 }}>Last updated: 2026</p>
 
       <p>These terms apply to inquiries, bookings, and services provided through Prime Desert Safari. By using this website or requesting a booking, you agree to review tour details, pricing, inclusions, exclusions, and policies before confirming.</p>
 
