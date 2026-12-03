@@ -63,13 +63,13 @@ body {
             padding: 0 10% !important;
         }
 
-        /* Reduce gap between sections - responsive */
+        /* Minimal gap between sections - responsive */
         section.container + section.container {
-            margin-top: 20px;
+            margin-top: 8px;
         }
         @media (max-width: 768px) {
             section.container + section.container {
-                margin-top: 12px;
+                margin-top: 4px;
             }
         }
 
@@ -170,7 +170,7 @@ body {
         /* Hero Section */
         .hero {
             position: relative;
-            margin-top: 20px;
+            margin-top: 5px;
             border-radius: 20px;
             overflow: hidden;
             height: 500px;
@@ -526,7 +526,7 @@ body {
             .nav-container { flex-wrap: wrap; }
             .search-bar { order: 3; width: 100%; margin: 15px 0 0; }
             .main-menu ul { overflow-x: auto; white-space: nowrap; padding-bottom: 10px; }
-            .hero { height: 300px; }
+            .hero { height: 300px; margin-top: 5px; }
             .hero img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
             .hero-content h1 { font-size: 28px; }
             .card-grid {

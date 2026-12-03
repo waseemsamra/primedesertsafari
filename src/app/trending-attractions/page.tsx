@@ -50,7 +50,7 @@ export default async function TrendingAttractionsPage() {
         </div>
       </section>
 
-      <div className="container" style={{ padding: "40px 20px" }}>
+      <div className="container" style={{ padding: "20px 20px" }}>
         {tours.length === 0 ? (
           <div style={{ color: "#64748b", padding: 40 }}>No trending attractions found.</div>
         ) : (
