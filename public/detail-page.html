@@ -125,6 +125,14 @@
         .highlight-right { font-size: 12px; color: var(--text-light); }
         .highlight-right strong { color: var(--text-dark); font-size: 16px; display: block; text-align: right;}
 
+        .booking-cta { background: var(--primary-yellow); padding: 20px; margin: 30px 0; border-radius: 15px; }
+        .cta-row { display: flex; gap: 15px; justify-content: center; align-items: center; }
+        .cta-btn-book { flex: 1; background: #fff; color: var(--primary-yellow); border: none; padding: 15px 24px; border-radius: 8px; font-size: 16px; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; display: inline-block; }
+        .cta-btn-book:hover { background: #f8fafc; }
+        .cta-btn-whatsapp { flex: 1; background: #25d366; color: #fff; border: none; padding: 15px 24px; border-radius: 8px; font-size: 16px; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+        .cta-btn-whatsapp:hover { background: #1ebe57; }
+        .cta-btn-whatsapp i { font-size: 18px; }
+
         /* --- Main Layout Grid --- */
         .content-grid { display: grid; grid-template-columns: 1fr 380px; gap: 40px; }
 
@@ -301,6 +309,16 @@
             <div class="highlight-right">
                 <strong>From AED 649</strong>
                 Price varies by vehicle, group size and other selections
+            </div>
+        </div>
+
+        <!-- Booking CTA Section -->
+        <div class="booking-cta">
+            <div class="cta-row">
+                <a href="#" class="cta-btn-book">Book Now</a>
+                <a href="https://wa.me/971501332442" class="cta-btn-whatsapp" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                </a>
             </div>
         </div>
 
