@@ -205,7 +205,7 @@ export default function TourDetailClient({
           </div>
           {imgs.slice(1, 5).map((src, i) => (
             <div className="gallery-side-item" key={i}>
-              <div style={{ position: "relative", width: "100%", aspectRatio: "4/3", borderRadius: 8, overflow: "hidden" }}>
+              <div style={{ position: "relative", width: "100%", aspectRatio: "4/3", overflow: "hidden" }}>
                 <Image
                   src={src}
                   alt={`${tour.title || "Tour"} ${i + 2}`}
