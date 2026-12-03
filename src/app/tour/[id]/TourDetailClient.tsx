@@ -182,7 +182,7 @@ export default function TourDetailClient({
                 height={675}
                 priority
                 sizes="(max-width: 768px) 100vw, 1200px"
-                style={{ objectFit: "cover", width: "100%", height: "auto" }}
+                style={{ objectFit: "cover", width: "100%", height: "100%" }}
               />
             </div>
           </div>
