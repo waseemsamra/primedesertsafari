@@ -156,7 +156,6 @@ export default function TourDetailClient({
   const tourHref = (t: TourRecord) => `/tour/${t.slug || t.id}`;
   const toggle = (k: string) => setOpen((o) => ({ ...o, [k]: !o[k] }));
   const travelersLabel = `${adults} Adult${adults > 1 ? "s" : ""}${children > 0 ? `, ${children} Child${children > 1 ? "ren" : ""}` : ""}`;
-  const bookingHref = `/booking?id=${tour.id}&title=${encodeURIComponent(tour.title || "")}&price=${tour.price ?? ""}&date=${encodeURIComponent(bookingDate)}&travelers=${encodeURIComponent(travelersLabel)}&package=${encodeURIComponent(selectedPkg)}&vehicle=${encodeURIComponent(selectedVeh)}`;
   const stepBtn: CSSProperties = { width: 30, height: 30, borderRadius: 7, border: "1px solid var(--border-color)", background: "#f1f5f9", color: "var(--text-dark)", fontSize: 16, fontWeight: 700, cursor: "pointer", lineHeight: 1 };
 
   return (
@@ -232,7 +231,9 @@ export default function TourDetailClient({
 
         <div className="booking-cta">
           <div className="cta-row">
-            <a href={bookingHref} className="cta-btn-book">Book Now</a>
+            <button type="button" className="cta-btn-book" onClick={() => router.push(`/booking?id=${tour.id}&title=${encodeURIComponent(tour.title || "")}&price=${tour.price ?? ""}&date=${encodeURIComponent(bookingDate)}&travelers=${encodeURIComponent(travelersLabel)}&package=${encodeURIComponent(selectedPkg)}&vehicle=${encodeURIComponent(selectedVeh)}`)}>
+              Book Now
+            </button>
             <a href={`https://wa.me/971501332442?text=Hi, I want to book ${tour.title || "Tour"}`} className="cta-btn-whatsapp" target="_blank" rel="noreferrer">
               <i className="fab fa-whatsapp"></i> Chat on WhatsApp
             </a>
