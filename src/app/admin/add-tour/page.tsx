@@ -374,6 +374,60 @@ function AddTourInner() {
     }
   };
 
+  const generateSEOFields = async () => {
+    if (!title.trim()) {
+      setMsg('Error: Please enter a tour title first.');
+      return;
+    }
+    setAiGenerating(true);
+    setMsg('Generating SEO metadata fields...');
+    try {
+      const productName = title.trim();
+      const loc = location || 'Dubai, UAE';
+
+      // Focus keyword
+      const seoFocusKw = await callAI(`Suggest the PRIMARY focus keyword (single exact phrase) for the SEO campaign of "${productName}" in ${loc}. Format: "[Product Name] [Location]" e.g. "Desert Safari Dubai". Return only the keyword phrase.`);
+      setSeoFocusKeyword(seoFocusKw);
+
+      // SEO meta title
+      const seoTitle = await callAI(`Write an SEO meta title (under 60 chars) for "${productName}" tour in ${loc}. Lead with the exact product name. Include location and a booking intent word (Book, Price, Deals). Return only the title.`);
+      setSeoMetaTitle(seoTitle);
+
+      // SEO meta description
+      const seoDesc = await callAI(`Write an SEO meta description (under 160 chars) for "${productName}" tour in ${loc}. Include exact product name, location, price if known, and strong CTA. Return only the description.`);
+      setSeoMetaDescription(seoDesc);
+
+      // Meta keywords
+      const seoKw = await callAI(`Suggest 12-15 SEO keywords (comma-separated) for "${productName}" tour in ${loc}. Include: exact match product name, phrase match variations, broad match location keywords, and high-intent booking terms. Return only the comma-separated keywords.`);
+      setSeoMetaKeywords(seoKw);
+
+      // OG Title
+      const seoOgTitle = await callAI(`Write an Open Graph / social title (under 70 chars) for "${productName}" tour in ${loc}. Lead with product name. Return only the title.`);
+      setSeoOgTitle(seoOgTitle);
+
+      // OG Description
+      const seoOgDesc = await callAI(`Write an Open Graph / social description (under 160 chars) for "${productName}" tour in ${loc}. Include CTA. Return only the description.`);
+      setSeoOgDescription(seoOgDesc);
+
+      // Canonical URL
+      if (!seoCanonicalUrl) {
+        const tourSlug = slug || slugify(title);
+        setSeoCanonicalUrl(`https://primedesertsafari.com/tour/${tourSlug}`);
+      }
+
+      // OG Image from cover image
+      if (!seoOgImage && normalizedGallery.cover) {
+        setSeoOgImage(normalizedGallery.cover);
+      }
+
+      setMsg('SEO metadata fields generated! All SEO fields populated. Review and adjust, then Publish.');
+    } catch (err: any) {
+      setMsg(`Error: ${err?.message || 'SEO generation failed'}`);
+    } finally {
+      setAiGenerating(false);
+    }
+  };
+
   const fillCompetitiveData = async () => {
     if (!title.trim()) {
       setMsg('Error: Please enter a tour title first.');
@@ -601,6 +655,9 @@ function AddTourInner() {
                   </button>
                   <button type="button" className="btn-sm btn-add" onClick={fillCompetitiveData} disabled={aiGenerating}>
                     <i className={`fas ${aiGenerating ? 'fa-circle-notch fa-spin' : 'fa-chart-line'}`}></i> {aiGenerating ? '...' : 'Fill Competitive Data'}
+                  </button>
+                  <button type="button" className="btn-sm btn-add" onClick={generateSEOFields} disabled={aiGenerating}>
+                    <i className={`fas ${aiGenerating ? 'fa-circle-notch fa-spin' : 'fa-search'}`}></i> {aiGenerating ? '...' : 'Generate SEO Fields'}
                   </button>
                 </div>
                 <div className="form-row three-col">
