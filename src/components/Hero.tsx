@@ -26,14 +26,14 @@ export default async function Hero() {
 
   if (!s) {
     return (
-      <div className="container">
-        <section className="hero" style={{ minHeight: 320, background: "#0f172a" }} />
-      </div>
+      <section className="container hero-section" style={{ marginBottom: 0 }}>
+        <section className="hero" style={{ background: "#0f172a" }} />
+      </section>
     );
   }
 
   return (
-    <div className="container" style={{ marginBottom: 0 }}>
+    <section className="container hero-section" style={{ marginBottom: 0 }}>
       <section className="hero" style={{ position: "relative" }}>
         <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: 20, overflow: "hidden" }}>
           <Image
@@ -43,7 +43,7 @@ export default async function Hero() {
             height={400}
             priority
             sizes="(max-width: 768px) 100vw, 1200px"
-            style={{ objectFit: "cover", width: "100%", height: "auto", borderRadius: 20 }}
+            style={{ objectFit: "cover", width: "100%", height: "100%", borderRadius: 20 }}
           />
         </div>
         <div className="hero-content">
@@ -51,6 +51,6 @@ export default async function Hero() {
           {s.desc ? <p>{s.desc}</p> : null}
         </div>
       </section>
-    </div>
+    </section>
   );
 }
