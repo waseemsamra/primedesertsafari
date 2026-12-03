@@ -1,7 +1,7 @@
 import { Metadata } from "next";
-import Image from "next/image";
 import { getAllTours } from "@/lib/tours-server";
 import TourCard from "@/components/TourCard";
+import HeroImage from "@/components/HeroImage";
 
 export const metadata: Metadata = {
   title: "Trending Attractions | Prime Desert Safari",
@@ -33,23 +33,12 @@ export default async function TrendingAttractionsPage() {
 
   return (
     <main>
-      <section className="container trending-hero">
-        <Image
-          src={heroImage}
-          alt="Trending Attractions Dubai"
-          width={1300}
-          height={340}
-          priority
-          sizes="(max-width: 768px) 100vw, 1300px"
-          style={{ objectFit: "cover", width: "100%", height: "auto", objectPosition: "center", display: "block", borderRadius: 20 }}
-        />
-        <div className="trending-hero-overlay" />
-        <div className="trending-hero-content sr-only">
-          <h1>Trending Attractions</h1>
-          <p>Most booked experiences across Dubai, Abu Dhabi & Ras Al Khaimah</p>
-        </div>
-      </section>
-
+      <HeroImage
+        src={heroImage}
+        alt="Trending Attractions Dubai"
+        height={340}
+        mobileHeight={260}
+      />
       <div className="container" style={{ padding: "20px 20px" }}>
         {tours.length === 0 ? (
           <div style={{ color: "#64748b", padding: 40 }}>No trending attractions found.</div>

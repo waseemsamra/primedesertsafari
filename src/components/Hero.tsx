@@ -26,15 +26,15 @@ export default async function Hero() {
 
   if (!s) {
     return (
-      <section className="container hero-section" style={{ marginBottom: 0 }}>
+      <section className="container hero-section">
         <section className="hero" style={{ background: "#0f172a" }} />
       </section>
     );
   }
 
   return (
-    <section className="container hero-section" style={{ marginBottom: 0 }}>
-      <section className="hero" style={{ position: "relative" }}>
+    <section className="container hero-section">
+      <section className="hero">
         <Image
           src={s.img}
           alt={s.title || "Hero slide"}
@@ -42,12 +42,7 @@ export default async function Hero() {
           height={400}
           priority
           sizes="(max-width: 768px) 100vw, 1200px"
-          className="hero-image"
         />
-        <div className="hero-content sr-only">
-          {s.title ? <h1>{s.title}</h1> : null}
-          {s.desc ? <p>{s.desc}</p> : null}
-        </div>
       </section>
     </section>
   );

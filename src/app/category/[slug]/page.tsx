@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import Image from "next/image";
 import { getAllTours } from "@/lib/tours-server";
 import TourCardList from "@/components/TourCardList";
+import HeroImage from "@/components/HeroImage";
 
 const baseUrl = "https://www.primedesertsafari.com";
 
@@ -101,35 +102,12 @@ export default async function CategoryPage({
 
   return (
     <main>
-      <section
-        className="container category-hero"
-        style={{
-          position: "relative",
-          overflow: "hidden",
-          borderRadius: 20,
-          marginTop: 20,
-          background: "#fff",
-          height: 420,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          marginBottom: 8,
-        }}
-      >
-        <Image
-          src={hero}
-          alt={title}
-          width={1300}
-          height={420}
-          priority
-          sizes="(max-width: 768px) 100vw, 1300px"
-          style={{ objectFit: heroFit, width: "100%", height: heroFit === "cover" ? "auto" : "auto", objectPosition: "center", display: "block", borderRadius: 20 }}
-        />
-        <div className="category-hero-content sr-only">
-          <h1>{title}</h1>
-          <p>{filtered.length} tours available</p>
-        </div>
-      </section>
+      <HeroImage
+        src={hero}
+        alt={title}
+        height={420}
+        mobileHeight={280}
+      />
       <div className="container" style={{ padding: "40px 20px" }}>
         {filtered.length === 0 ? (
           <div style={{ color: "#64748b" }}>

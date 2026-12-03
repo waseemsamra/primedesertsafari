@@ -1,9 +1,9 @@
 import { Metadata } from "next";
 import { Suspense } from "react";
 import { getAllTours } from "@/lib/tours-server";
-import Image from "next/image";
 import TourFilters from "@/components/TourFilters";
 import TourCard from "@/components/TourCard";
+import HeroImage from "@/components/HeroImage";
 
 export const metadata: Metadata = {
   title: "All Tours | Prime Desert Safari",
@@ -53,22 +53,12 @@ export default async function ToursPage() {
 
   return (
     <main>
-      <section className="container tours-hero">
-        <Image
-          src={heroImage}
-          alt="All Tours"
-          width={1200}
-          height={320}
-          priority
-          sizes="(max-width: 768px) 100vw, 1200px"
-          style={{ objectFit: "cover", width: "100%", height: "auto", borderRadius: 20 }}
-        />
-        <div className="tours-hero-content sr-only">
-          <h1>All Tours</h1>
-          <p>Find the perfect desert safari and experience across the UAE.</p>
-        </div>
-      </section>
-
+      <HeroImage
+        src={heroImage}
+        alt="All Tours"
+        height={320}
+        mobileHeight={240}
+      />
       <section className="container" style={{ padding: "24px 20px 0" }}>
         <Suspense fallback={<div style={{ padding: "20px 0", color: "#64748b" }}>Loading filters...</div>}>
           <TourFilters

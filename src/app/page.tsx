@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
-import Hero from "@/components/Hero";
+import { supabase } from "@/lib/supabase";
+import HeroImage from "@/components/HeroImage";
 import HomeDynamicContent from "@/components/HomeDynamicContent";
 
 export const metadata: Metadata = {
@@ -28,6 +29,26 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
+async function getHeroSlide() {
+  const { data, error } = await supabase
+    .from("hero_slides")
+    .select("title,description,image_url")
+    .eq("status", "Active")
+    .order("sort_order", { ascending: true })
+    .order("id", { ascending: true })
+    .limit(1)
+    .single();
+  
+  if (!error && data) {
+    return {
+      img: data.image_url,
+      title: data.title || "",
+      desc: data.description || "",
+    };
+  }
+  return null;
+}
+
 const html = fs.readFileSync(path.join(process.cwd(), "public", "primedesertsafari.html"), "utf8");
 const styleMatch = html.match(/<style>([\s\S]*?)<\/style>/);
 const inlineStyle = (styleMatch?.[1] ?? "")
@@ -48,7 +69,8 @@ const processedMain = main
   .replace(/<!-- Your Prime Desert Safari Moments \(Gallery\) -->[\s\S]*$/, "")
   .replace(/https:\/\/ik\.imagekit\.io\/piwakgkp8\/[^"'\s)]+/g, (m) => `/api/img?src=${encodeURIComponent(m)}`);
 
-export default function Home() {
+export default async function Home() {
+  const slide = await getHeroSlide();
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -73,7 +95,18 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <style dangerouslySetInnerHTML={{ __html: inlineStyle }} />
-      <Hero />
+      {slide ? (
+        <HeroImage
+          src={slide.img}
+          alt={slide.title || "Hero slide"}
+          title={slide.title}
+          desc={slide.desc}
+        />
+      ) : (
+        <section className="container hero-section" style={{ marginBottom: 0 }}>
+          <section className="hero" style={{ background: "#0f172a", height: "500px" }} />
+        </section>
+      )}
       <HomeDynamicContent />
       <div dangerouslySetInnerHTML={{ __html: processedMain }} />
     </>
