@@ -50,16 +50,12 @@ async function getToursData() {
 
 export default async function ToursPage() {
   const { tours, categories, locations } = await getToursData();
-  const desktopHeight = 320;
-  const mobileHeight = 240;
 
   return (
     <main>
       <PageHero
         src={heroImage}
         alt="All Tours"
-        desktopHeight={desktopHeight}
-        mobileHeight={mobileHeight}
       />
       <section className="container" style={{ padding: "24px 20px 0" }}>
         <Suspense fallback={<div style={{ padding: "20px 0", color: "#64748b" }}>Loading filters...</div>}>

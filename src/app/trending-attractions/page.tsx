@@ -36,8 +36,6 @@ export default async function TrendingAttractionsPage() {
       <PageHero
         src={heroImage}
         alt="Trending Attractions Dubai"
-        desktopHeight={340}
-        mobileHeight={260}
       />
       <div className="container" style={{ padding: "20px 20px" }}>
         {tours.length === 0 ? (

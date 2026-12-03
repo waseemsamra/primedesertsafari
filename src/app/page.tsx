@@ -99,13 +99,12 @@ export default async function Home() {
         <PageHero
           src={slide.img}
           alt={slide.title || "Hero slide"}
-          desktopHeight={500}
-          mobileHeight={300}
         />
       ) : (
-        <div style={{ padding: "0 10%", marginBottom: 0 }}>
-          <div style={{ height: 500, borderRadius: 20, overflow: "hidden", background: "#0f172a" }} />
-        </div>
+        <section style={{ position: "relative", width: "100%", overflow: "hidden" }}>
+          <div style={{ position: "absolute", inset: 0, background: "#0f172a" }} />
+          <div style={{ position: "relative", zIndex: 1, maxWidth: "1400px", margin: "0 auto", padding: "80px 24px" }} />
+        </section>
       )}
       <HomeDynamicContent />
       <div dangerouslySetInnerHTML={{ __html: processedMain }} />

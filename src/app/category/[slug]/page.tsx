@@ -97,18 +97,12 @@ export default async function CategoryPage({
   }
 
   const hero = heroImages[s] || defaultHero;
-  const heroFit = s === "desert-adventures" ? "cover" : "contain";
-  const desktopHeight = 420;
-  const mobileHeight = 280;
 
   return (
     <main>
       <PageHero
         src={hero}
         alt={title}
-        desktopHeight={desktopHeight}
-        mobileHeight={mobileHeight}
-        objectFit={heroFit}
       />
       <div className="container" style={{ padding: "40px 20px" }}>
         {filtered.length === 0 ? (
