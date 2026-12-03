@@ -739,7 +739,7 @@ function AddTourInner() {
               <div className="form-section">
                 <h3 className="section-title"><i className="fas fa-star"></i> Included Features</h3>
                 <div className="features-list">
-                  {features.map((f, i) => (<div className="feature-item" key={i}>{f.label} <i className="fas fa-times" onClick={() => removeFeature(i)}></i></div>))}
+                  {features.map((f, i) => (<div className="feature-item" key={i} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>{f.label} <button type="button" onClick={() => removeFeature(i)} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0, color: '#ef4444', fontSize: 13, lineHeight: 1 }} title="Remove"><i className="fas fa-times"></i></button></div>))}
                 </div>
                 <div className="add-feature-input">
                   <input type="text" value={newFeature} onChange={(e) => setNewFeature(e.target.value)} placeholder="e.g. Falcon Show" style={{ padding: '8px 12px', border: '1px solid var(--border)', borderRadius: 8, width: '100%', outline: 'none' }} />
@@ -786,7 +786,7 @@ function AddTourInner() {
                       <input type="text" value={vehicleInput} onChange={(e) => setVehicleInput(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); if (vehicleInput.trim()) { setVehicleOptions([...vehicleOptions, vehicleInput.trim()]); setVehicleInput(''); } } }} placeholder="Add option" />
                       <button type="button" className="btn-sm btn-add" onClick={() => { if (vehicleInput.trim()) { setVehicleOptions([...vehicleOptions, vehicleInput.trim()]); setVehicleInput(''); } }}>+</button>
                     </div>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>{vehicleOptions.map((v, i) => (<span key={`vehicle-${i}`} className="feature-item">{v} <i className="fas fa-times" onClick={() => setVehicleOptions(vehicleOptions.filter((x) => x !== v))}></i></span>))}</div>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>{vehicleOptions.map((v, i) => (<span key={`vehicle-${i}`} className="feature-item" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, cursor: 'default' }}>{v} <button type="button" onClick={() => setVehicleOptions(vehicleOptions.filter((_, idx) => idx !== i))} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0, color: '#ef4444', fontSize: 13, lineHeight: 1 }} title="Remove"><i className="fas fa-times"></i></button></span>))}</div>
                   </div>
                   <div className="form-group">
                     <label>Package Options</label>
@@ -794,7 +794,7 @@ function AddTourInner() {
                       <input type="text" value={packageInput} onChange={(e) => setPackageInput(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); if (packageInput.trim()) { setPackageOptions([...packageOptions, packageInput.trim()]); setPackageInput(''); } } }} placeholder="Add option" />
                       <button type="button" className="btn-sm btn-add" onClick={() => { if (packageInput.trim()) { setPackageOptions([...packageOptions, packageInput.trim()]); setPackageInput(''); } }}>+</button>
                     </div>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>{packageOptions.map((v, i) => (<span key={`package-${i}`} className="feature-item">{v} <i className="fas fa-times" onClick={() => setPackageOptions(packageOptions.filter((x) => x !== v))}></i></span>))}</div>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>{packageOptions.map((v, i) => (<span key={`package-${i}`} className="feature-item" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, cursor: 'default' }}>{v} <button type="button" onClick={() => setPackageOptions(packageOptions.filter((_, idx) => idx !== i))} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0, color: '#ef4444', fontSize: 13, lineHeight: 1 }} title="Remove"><i className="fas fa-times"></i></button></span>))}</div>
                   </div>
                   <div className="form-group"><label>Video URL (optional)</label><input type="text" value={videoUrl} onChange={(e) => setVideoUrl(e.target.value)} placeholder="https://youtube.com/..." /></div>
                 </div>
