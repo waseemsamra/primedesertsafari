@@ -190,6 +190,7 @@ body {
             border-radius: 20px;
             overflow: hidden;
             height: 500px;
+            aspect-ratio: 3 / 1;
         }
         .hero img {
             width: 100%;
@@ -233,6 +234,8 @@ body {
             position: relative;
             overflow: hidden;
             border-radius: 20px;
+            height: 420px;
+            aspect-ratio: 3 / 1;
         }
         .category-hero img {
             width: 100%;
@@ -269,6 +272,7 @@ body {
             overflow: hidden;
             border-radius: 20px;
             height: 320px;
+            aspect-ratio: 3 / 1;
         }
         .tours-hero img {
             width: 100%;
@@ -305,6 +309,7 @@ body {
             overflow: hidden;
             border-radius: 20px;
             height: 340px;
+            aspect-ratio: 3 / 1;
         }
         .trending-hero img {
             width: 100%;
@@ -651,20 +656,20 @@ body {
             .nav-container { flex-wrap: wrap; }
             .search-bar { order: 3; width: 100%; margin: 15px 0 0; }
             .main-menu ul { overflow-x: auto; white-space: nowrap; padding-bottom: 10px; }
-            .hero { height: 300px; margin-top: 0; }
+            .hero { height: auto; aspect-ratio: 3 / 1; margin-top: 0; }
             .hero img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
             .hero-content { width: 90%; padding: 0 10px; }
             .hero-content h1 { font-size: 24px; line-height: 1.2; margin-bottom: 6px; }
             .hero-content p { font-size: 14px; margin-bottom: 16px; }
-            .category-hero { height: 280px; }
+            .category-hero { height: auto; aspect-ratio: 3 / 1; }
             .category-hero-content { padding: 16px; }
             .category-hero-content h1 { font-size: 24px; line-height: 1.2; }
             .category-hero-content p { font-size: 14px; }
-            .tours-hero { height: 240px; }
+            .tours-hero { height: auto; aspect-ratio: 3 / 1; }
             .tours-hero-content { padding: 16px; }
             .tours-hero-content h1 { font-size: 24px; line-height: 1.2; }
             .tours-hero-content p { font-size: 14px; }
-            .trending-hero { height: 260px; }
+            .trending-hero { height: auto; aspect-ratio: 3 / 1; }
             .trending-hero-content { bottom: 16px; left: 16px; right: 16px; }
             .trending-hero-content h1 { font-size: 24px; }
             .trending-hero-content p { font-size: 14px; }

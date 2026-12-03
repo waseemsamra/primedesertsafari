@@ -114,7 +114,7 @@
   .tour-detail-page .gallery-main { width: 100%; height: 320px; border-radius: 15px; overflow: hidden; }
   .tour-detail-page .gallery-main img { width: 100%; height: 100%; object-fit: cover; }
   .tour-detail-page .gallery-side-item { display: none; }
-  .tour-detail-page .gallery-thumbs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; -ms-overflow-style: none; margin-top: 8px; }
+  .tour-detail-page .gallery-thumbs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; -ms-overflow-style: none; margin-top: 0; }
   .tour-detail-page .gallery-thumb-item { flex: 0 0 80px; height: 80px; border-radius: 10px; overflow: hidden; border: 2px solid transparent; }
   .tour-detail-page .gallery-thumb-item.active { border-color: var(--blue); }
   .tour-detail-page .gallery-thumb-item img { width: 100%; height: 100%; object-fit: cover; }
