@@ -817,10 +817,13 @@ img, picture, video, svg {
 }
 
 /* Place Tawk chat bubble after the hero, below the WhatsApp float; scrolls with page */
-#tawkchat-container {
+#tawkchat-container,
+div[id*="tawkchat"],
+iframe[id*="tawkchat"] {
   position: absolute !important;
   top: 670px !important;
   bottom: auto !important;
+  left: auto !important;
   transform: none !important;
 }
 
