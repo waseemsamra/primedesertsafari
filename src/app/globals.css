@@ -815,3 +815,10 @@ img, picture, video, svg {
     padding: 0 12px !important;
   }
 }
+
+/* Move Tawk chat bubble to right-middle (stacks above WhatsApp float) */
+#tawkchat-container {
+  top: 50% !important;
+  bottom: auto !important;
+  transform: translateY(-50%) translateY(-40px) !important;
+}
