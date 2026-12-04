@@ -22,7 +22,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/:path*",
-        has: [{ type: "host", value: "primedesertsafari.com" }],
+        has: [{ type: "host", value: "^primedesertsafari\\.com$" }],
         destination: "https://www.primedesertsafari.com/:path*",
         permanent: true,
       },
