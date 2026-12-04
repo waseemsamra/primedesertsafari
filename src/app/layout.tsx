@@ -25,6 +25,11 @@ export const metadata: Metadata = {
   description:
     "Book desert safari Dubai, Abu Dhabi, and Ras Al Khaimah tours. Compare morning desert safari, evening desert safari, dune buggy, quad bike, and private desert safari experiences with clear inclusions and pricing.",
   alternates: { canonical: "/" },
+  icons: {
+    icon: [{ url: "/fav.png", type: "image/png" }],
+    shortcut: "/fav.png",
+    apple: [{ url: "/fav.png", type: "image/png" }],
+  },
   openGraph: {
     type: "website",
     url: "/",
