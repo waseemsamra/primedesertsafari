@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode, type CSSProperties } from "react";
+import { useEffect, useState, type ReactNode, type CSSProperties } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -147,6 +147,15 @@ export default function TourDetailClient({
   const [children, setChildren] = useState(0);
   const [selectedPkg, setSelectedPkg] = useState("");
   const [selectedVeh, setSelectedVeh] = useState("");
+
+  const tourId = (tour as { id?: number })?.id;
+  useEffect(() => {
+    fetch("/api/tour-view", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: tourId }),
+    }).catch(() => {});
+  }, [tourId]);
 
   const features = asArray<TourFeature>(tour.features);
   const itinerary = asArray<TourItinerary>(tour.itinerary);

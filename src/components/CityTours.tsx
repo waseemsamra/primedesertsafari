@@ -15,13 +15,25 @@ export default function CityTours() {
     let cancelled = false;
     (async () => {
       try {
-        const { data } = await supabase
+        const res = await supabase
           .from("tours")
           .select("*")
           .eq("status", "Active")
           .ilike("category", "%city%")
+          .order("views", { ascending: false, nullsFirst: false })
           .order("id", { ascending: false })
           .limit(10);
+        let data = res.data;
+        if (res.error || !data) {
+          const r = await supabase
+            .from("tours")
+            .select("*")
+            .eq("status", "Active")
+            .ilike("category", "%city%")
+            .order("id", { ascending: false })
+            .limit(10);
+          data = r.data;
+        }
         if (cancelled) return;
         setTours((data ?? []) as any[]);
       } catch {
@@ -65,7 +77,6 @@ export default function CityTours() {
           </div>
         ))}
       </div>
-      <div className="section-view-all-bottom"><Link href="/category/city-tours" className="btn-view-all">View all</Link></div>
     </section>
   );
 }
