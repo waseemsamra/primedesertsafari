@@ -816,15 +816,15 @@ img, picture, video, svg {
   }
 }
 
-/* Place Tawk chat bubble after the hero, below the WhatsApp float; scrolls with page */
+/* Sticky Tawk chat bubble at right-middle (above WhatsApp) */
 #tawkchat-container,
 div[id*="tawkchat"],
 iframe[id*="tawkchat"] {
-  position: absolute !important;
-  top: 830px !important;
+  position: fixed !important;
+  top: 50% !important;
   bottom: auto !important;
   left: auto !important;
-  transform: none !important;
+  transform: translateY(-50%) translateY(-66px) !important;
 }
 
 @media (max-width: 768px) {
