@@ -833,3 +833,9 @@ iframe[id*="tawkchat"] {
   .whatsapp-float a i { font-size: 24px !important; }
   #tawkchat-container { right: 8px !important; }
 }
+
+/* Homepage: slightly increase gap between sections (~5%) */
+.home-sections > * + * { margin-top: 42px !important; }
+@media (max-width: 768px) {
+  .home-sections > * + * { margin-top: 26px !important; }
+}

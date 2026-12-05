@@ -113,6 +113,7 @@ export default async function Home() {
         }}
       />
       <style dangerouslySetInnerHTML={{ __html: inlineStyle }} />
+      <div className="home-sections">
       {slide ? (
         <PageHero
           src={slide.img}
@@ -165,6 +166,7 @@ export default async function Home() {
           <li><Link href="/trending-attractions">Trending desert safari experiences</Link></li>
         </ul>
       </section>
+      </div>
     </>
   );
 }
