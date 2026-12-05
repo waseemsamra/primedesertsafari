@@ -130,12 +130,21 @@ export default function BookingsPage() {
     setEditItem(null);
   };
 
-  const notifyCustomer = (b: Booking) => {
-    fetch('/api/booking-email', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ kind: 'status', booking: b }),
-    }).catch(() => {});
+  const notifyCustomer = async (b: Booking) => {
+    try {
+      const res = await fetch('/api/booking-email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ kind: 'status', booking: b }),
+      });
+      const j = await res.json().catch(() => ({}));
+      if (!res.ok || j.ok === false) {
+        console.error('Customer status email failed:', j);
+        alert('Status email failed: ' + (j.error || res.status) + (b.email ? '' : ' (booking has no customer email)'));
+      }
+    } catch (e) {
+      console.error('Customer status email error:', e);
+    }
   };
 
   const quickStatus = async (b: Booking, status: string) => {

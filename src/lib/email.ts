@@ -95,7 +95,6 @@ export async function sendBookingAdminEmail(b: BookingEmailData) {
 }
 
 export async function sendBookingStatusEmail(b: BookingEmailData) {
-  if (!b.email) return { ok: false, error: "no customer email" } as const;
   const status = b.status || "Pending";
   const subject = `Booking ${status}${b.reference ? " — " + b.reference : ""}`;
   const intro =
@@ -110,5 +109,9 @@ export async function sendBookingStatusEmail(b: BookingEmailData) {
     <div style="margin:12px 0;">${intro}</div>
     ${detailsTable(b)}
   `);
-  return sendEmail({ to: b.email, subject, html });
+  const adminTo = process.env.RESEND_ADMIN_EMAIL || process.env.RESEND_FROM_EMAIL || "bookings@primedesertsafari.com";
+  const results: { ok: boolean; error?: string }[] = [];
+  if (b.email) results.push(await sendEmail({ to: b.email, subject, html }));
+  results.push(await sendEmail({ to: adminTo, subject, html, replyTo: b.email || undefined }));
+  return results.find((r) => !r.ok) || { ok: true };
 }
