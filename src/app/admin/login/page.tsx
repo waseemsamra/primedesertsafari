@@ -96,7 +96,7 @@ export default function AdminLogin() {
             </div>
             <div className="form-options">
               <label className="remember-me"><input type="checkbox" name="remember" checked={remember} onChange={(e) => setRemember(e.target.checked)} />Remember me</label>
-              <button type="button" className="forgot-password" onClick={async () => { if (!email) { setMsg('Enter your email first to reset password.'); return; } const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: `${window.location.origin}/admin/login` }); setMsg(error ? error.message : 'Password reset email sent (if the account exists).'); }}>Forgot Password?</button>
+              <button type="button" className="forgot-password" onClick={async () => { if (!email) { setMsg('Enter your email first to reset password.'); return; } const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: `${window.location.origin}/admin/reset-password` }); setMsg(error ? error.message : 'Password reset email sent (if the account exists).'); }}>Forgot Password?</button>
             </div>
             <button type="submit" className="btn-login" disabled={loading}>{loading ? 'Signing in...' : 'Sign In'}</button>
             {msg && <p className="msg">{msg}</p>}
