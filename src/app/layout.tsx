@@ -97,7 +97,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Suspense fallback={null}>
           <Footer />
         </Suspense>
-        <div className="whatsapp-float" style={{ position: "fixed", right: 24, top: "50%", transform: "translateY(-50%) translateY(96px)", zIndex: 9999 }}>
+        <div className="whatsapp-float" style={{ position: "fixed", right: 24, top: "50%", transform: "translateY(-50%) translateY(82px)", zIndex: 9999 }}>
           <a href="https://wa.me/971501332442" target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 56, height: 56, background: "#25d366", color: "#fff", borderRadius: "50%", boxShadow: "0 4px 12px rgba(37,211,102,0.35)", textDecoration: "none", fontSize: 28 }}>
             <i className="fab fa-whatsapp" style={{ fontSize: 28 }} />
           </a>

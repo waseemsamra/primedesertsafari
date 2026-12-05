@@ -824,7 +824,7 @@ iframe[id*="tawkchat"] {
   top: 50% !important;
   bottom: auto !important;
   left: auto !important;
-  transform: translateY(-50%) translateY(-66px) !important;
+  transform: translateY(-50%) translateY(-54px) !important;
 }
 
 @media (max-width: 768px) {
