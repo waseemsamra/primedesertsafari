@@ -68,7 +68,8 @@ function BookingInner() {
   }, [tourId]);
 
   const title = tour?.title || titleParam || 'Tour';
-  const finalPrice = priceParam ? Number(priceParam) : tour?.price ?? null;
+  const basePrice = priceParam ? Number(priceParam) : tour?.price ?? null;
+  const finalPrice = basePrice != null ? basePrice * adults : null;
 
   useEffect(() => {
     if (done && typeof window !== "undefined") {
