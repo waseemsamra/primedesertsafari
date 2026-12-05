@@ -22,10 +22,15 @@ function makeReference(): string {
   return 'PDS-' + Date.now().toString(36).toUpperCase();
 }
 
-function parseTravelers(s: string): { adults: number; children: number } {
+function parseTravelers(s: string): { adults: number; children: number; infants: number } {
   const a = s.match(/(\d+)\s*Adult/i);
   const c = s.match(/(\d+)\s*Child/i);
-  return { adults: a ? Math.max(1, Number(a[1])) : 1, children: c ? Math.max(0, Number(c[1])) : 0 };
+  const inf = s.match(/(\d+)\s*Infant/i);
+  return {
+    adults: a ? Math.max(1, Number(a[1])) : 1,
+    children: c ? Math.max(0, Number(c[1])) : 0,
+    infants: inf ? Math.max(0, Number(inf[1])) : 0,
+  };
 }
 
 function BookingInner() {
@@ -42,6 +47,7 @@ function BookingInner() {
   const [tour, setTour] = useState<Tour | null>(null);
   const [adults, setAdults] = useState(initial.adults);
   const [children, setChildren] = useState(initial.children);
+  const [infants, setInfants] = useState(initial.infants);
   const [form, setForm] = useState({ full_name: '', email: '', phone: '', booking_date: dateParam, package_option: packageParam, vehicle_option: vehicleParam, notes: '' });
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState('');
@@ -69,7 +75,7 @@ function BookingInner() {
 
   const title = tour?.title || titleParam || 'Tour';
   const basePrice = priceParam ? Number(priceParam) : tour?.price ?? null;
-  const finalPrice = basePrice != null ? basePrice * adults : null;
+  const finalPrice = basePrice != null ? basePrice * (adults + children) : null;
 
   useEffect(() => {
     if (done && typeof window !== "undefined") {
@@ -90,7 +96,7 @@ function BookingInner() {
   }, [done, finalPrice]);
   const pkg = form.package_option || (tour?.package_options?.[0] ?? '');
   const veh = form.vehicle_option || (tour?.vehicle_options?.[0] ?? '');
-  const travelersLabel = `${adults} Adult${adults > 1 ? 's' : ''}${children > 0 ? `, ${children} Child${children > 1 ? 'ren' : ''}` : ''}`;
+  const travelersLabel = `${adults} Adult${adults > 1 ? 's' : ''}${children > 0 ? `, ${children} Child${children > 1 ? 'ren' : ''}` : ''}${infants > 0 ? `, ${infants} Infant${infants > 1 ? 's' : ''}` : ''}`;
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -195,11 +201,19 @@ function BookingInner() {
                   </span>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '4px 0', borderTop: '1px solid var(--border-color)' }}>
-                  <span style={{ fontSize: 14 }}>Children</span>
+                  <span style={{ fontSize: 14 }}>Children <span style={{ color: 'var(--text-light)', fontSize: 12 }}>(+4 years)</span></span>
                   <span style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                     <button type="button" onClick={() => setChildren((c) => Math.max(0, c - 1))} style={stepBtn}>−</button>
                     <span style={{ minWidth: 20, textAlign: 'center', fontWeight: 700 }}>{children}</span>
                     <button type="button" onClick={() => setChildren((c) => c + 1)} style={stepBtn}>+</button>
+                  </span>
+                </div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '4px 0', borderTop: '1px solid var(--border-color)' }}>
+                  <span style={{ fontSize: 14 }}>Infants <span style={{ color: 'var(--text-light)', fontSize: 12 }}>(2-3 yrs, free)</span></span>
+                  <span style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                    <button type="button" onClick={() => setInfants((i) => Math.max(0, i - 1))} style={stepBtn}>−</button>
+                    <span style={{ minWidth: 20, textAlign: 'center', fontWeight: 700 }}>{infants}</span>
+                    <button type="button" onClick={() => setInfants((i) => i + 1)} style={stepBtn}>+</button>
                   </span>
                 </div>
               </div>

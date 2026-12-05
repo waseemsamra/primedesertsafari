@@ -145,6 +145,7 @@ export default function TourDetailClient({
   const [bookingDate, setBookingDate] = useState("");
   const [adults, setAdults] = useState(1);
   const [children, setChildren] = useState(0);
+  const [infants, setInfants] = useState(0);
   const [selectedPkg, setSelectedPkg] = useState("");
   const [selectedVeh, setSelectedVeh] = useState("");
 
@@ -165,7 +166,7 @@ export default function TourDetailClient({
   const priceText = tour.price != null ? `From AED ${Number(tour.price).toLocaleString()}` : "Price on request";
   const tourHref = (t: TourRecord) => `/tour/${t.slug || t.id}`;
   const toggle = (k: string) => setOpen((o) => ({ ...o, [k]: !o[k] }));
-  const travelersLabel = `${adults} Adult${adults > 1 ? "s" : ""}${children > 0 ? `, ${children} Child${children > 1 ? "ren" : ""}` : ""}`;
+  const travelersLabel = `${adults} Adult${adults > 1 ? "s" : ""}${children > 0 ? `, ${children} Child${children > 1 ? "ren" : ""}` : ""}${infants > 0 ? `, ${infants} Infant${infants > 1 ? "s" : ""}` : ""}`;
   const router = useRouter();
   const stepBtn: CSSProperties = { width: 30, height: 30, borderRadius: 7, border: "1px solid var(--border-color)", background: "#f1f5f9", color: "var(--text-dark)", fontSize: 16, fontWeight: 700, cursor: "pointer", lineHeight: 1 };
 
@@ -344,12 +345,20 @@ export default function TourDetailClient({
                     <button type="button" onClick={() => setAdults((a) => a + 1)} style={stepBtn}>+</button>
                   </span>
                 </div>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", border: "1px solid var(--border-color)", borderRadius: 8, padding: "8px 12px" }}>
-                  <span style={{ fontWeight: 500 }}>Children</span>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", border: "1px solid var(--border-color)", borderRadius: 8, padding: "8px 12px", marginBottom: 8 }}>
+                  <span style={{ fontWeight: 500 }}>Children <span style={{ color: "var(--text-light)", fontSize: 12 }}>(+4 years)</span></span>
                   <span style={{ display: "flex", alignItems: "center", gap: 12 }}>
                     <button type="button" onClick={() => setChildren((c) => Math.max(0, c - 1))} style={stepBtn}>−</button>
                     <span style={{ minWidth: 20, textAlign: "center", fontWeight: 700 }}>{children}</span>
                     <button type="button" onClick={() => setChildren((c) => c + 1)} style={stepBtn}>+</button>
+                  </span>
+                </div>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", border: "1px solid var(--border-color)", borderRadius: 8, padding: "8px 12px", marginBottom: 8 }}>
+                  <span style={{ fontWeight: 500 }}>Infants <span style={{ color: "var(--text-light)", fontSize: 12 }}>(2-3 yrs, free)</span></span>
+                  <span style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                    <button type="button" onClick={() => setInfants((i) => Math.max(0, i - 1))} style={stepBtn}>−</button>
+                    <span style={{ minWidth: 20, textAlign: "center", fontWeight: 700 }}>{infants}</span>
+                    <button type="button" onClick={() => setInfants((i) => i + 1)} style={stepBtn}>+</button>
                   </span>
                 </div>
                 <p style={{ fontSize: 12, color: "var(--text-light)", marginTop: 8 }}>{travelersLabel}</p>
