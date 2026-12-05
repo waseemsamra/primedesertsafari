@@ -1,3 +1,5 @@
+import { ticketBlock } from "@/lib/ticket";
+
 export type BookingEmailData = {
   reference?: string | null;
   tour_title?: string | null;
@@ -103,11 +105,19 @@ export async function sendBookingStatusEmail(b: BookingEmailData) {
       : status === "Cancelled"
       ? `<p style="color:#64748b;">Your booking has been <strong style="color:#dc2626;">cancelled</strong>. Contact us if you have any questions.</p>`
       : `<p style="color:#64748b;">Your booking is <strong>Pending</strong>. Our team will contact you with the confirmation voucher shortly.</p>`;
+  const ticket = status === "Confirmed" ? ticketBlock(b) : "";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.primedesertsafari.com";
+  const ticketLink =
+    status === "Confirmed" && b.reference
+      ? `<p style="text-align:center;margin:16px 0 0;"><a href="${siteUrl}/ticket/${encodeURIComponent(b.reference)}" style="display:inline-block;background:#f6a821;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:12px 26px;border-radius:8px;">View / Print Ticket</a></p>`
+      : "";
   const html = shell(`
     <h2 style="font-size:18px;margin:0 0 8px;">Booking ${status}</h2>
     <p style="color:#64748b;margin:0;">Hi ${b.full_name || "there"},</p>
     <div style="margin:12px 0;">${intro}</div>
     ${detailsTable(b)}
+    ${ticket}
+    ${ticketLink}
   `);
   const adminTo = process.env.RESEND_ADMIN_EMAIL || process.env.RESEND_FROM_EMAIL || "bookings@primedesertsafari.com";
   const results: { ok: boolean; error?: string }[] = [];
