@@ -21,7 +21,7 @@ export default function CityTours() {
           .eq("status", "Active")
           .ilike("category", "%city%")
           .order("id", { ascending: false })
-          .limit(200);
+          .limit(10);
         if (cancelled) return;
         setTours((data ?? []) as any[]);
       } catch {
