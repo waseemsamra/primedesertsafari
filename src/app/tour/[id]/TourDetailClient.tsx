@@ -167,6 +167,7 @@ export default function TourDetailClient({
   const tourHref = (t: TourRecord) => `/tour/${t.slug || t.id}`;
   const toggle = (k: string) => setOpen((o) => ({ ...o, [k]: !o[k] }));
   const travelersLabel = `${adults} Adult${adults > 1 ? "s" : ""}${children > 0 ? `, ${children} Child${children > 1 ? "ren" : ""}` : ""}${infants > 0 ? `, ${infants} Infant${infants > 1 ? "s" : ""}` : ""}`;
+  const totalPrice = tour.price != null ? Number(tour.price) * (adults + children) : null;
   const router = useRouter();
   const stepBtn: CSSProperties = { width: 30, height: 30, borderRadius: 7, border: "1px solid var(--border-color)", background: "#f1f5f9", color: "var(--text-dark)", fontSize: 16, fontWeight: 700, cursor: "pointer", lineHeight: 1 };
 
@@ -375,6 +376,12 @@ export default function TourDetailClient({
                   {(packages.length ? packages : ["Standard Package", "VIP Package"]).map((v, i) => <option key={`pkg-${i}`} value={v}>{v}</option>)}
                 </select>
               </div>
+              {totalPrice != null && (
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", border: "1px solid var(--border-color)", borderRadius: 8, padding: "12px 14px", marginBottom: 10, background: "#f1f5f9" }}>
+                  <span style={{ color: "var(--text-light)", fontWeight: 500 }}>Total</span>
+                  <strong style={{ fontSize: 22, color: "var(--text-dark)" }}>AED {totalPrice.toLocaleString()}</strong>
+                </div>
+              )}
               <button type="button" className="btn-add-cart" onClick={() => router.push(`/booking?id=${tour.id}&title=${encodeURIComponent(tour.title || "")}&price=${tour.price ?? ""}&date=${encodeURIComponent(bookingDate)}&travelers=${encodeURIComponent(travelersLabel)}&package=${encodeURIComponent(selectedPkg)}&vehicle=${encodeURIComponent(selectedVeh)}`)}>Book Now</button>
               {tour.status && tour.status !== "Active" && <p style={{ marginTop: 10, fontSize: 12, color: "#ef4444" }}>Currently unavailable</p>}
             </div>
